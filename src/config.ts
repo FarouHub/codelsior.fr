@@ -10,7 +10,7 @@ export const site = {
 	area: "Freelance en Alsace · Remote partout en France",
 	// Allégation affichée sur la home et la landing « projet sur mesure ».
 	// Elle doit rester justifiable par la comparaison chiffrée de la landing.
-	savingsClaim: "jusqu'à 10× moins cher qu'une agence",
+	savingsClaim: "tout en gardant votre budget sous contrôle",
 	// Nombre de clients éligibles aux prix de lancement.
 	launchSlots: 3,
 };

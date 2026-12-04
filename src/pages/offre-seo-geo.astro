@@ -1,0 +1,341 @@
+---
+import BookingButton from "../components/landing/booking-button.astro";
+import CheckList from "../components/landing/check-list.astro";
+import CtaBanner from "../components/landing/cta-banner.astro";
+import Faq from "../components/landing/faq.astro";
+import ItemGrid from "../components/landing/item-grid.astro";
+import SectionTitle from "../components/landing/section-title.astro";
+import { seoGeoPromo, site } from "../config";
+import Layout from "../layouts/main.astro";
+
+const pageUrl = new URL(seoGeoPromo.path, site.url).href;
+const mailtoSubject = encodeURIComponent("Pack SEO/GEO — URL de mon site");
+const mailtoHref = `mailto:${site.email}?subject=${mailtoSubject}`;
+
+const includes = [
+	"Audit technique, contenu, local et GEO",
+	"Plan priorisé (5 à 8 actions, impact × effort)",
+	"3 à 5 quick wins mis en œuvre",
+	"Restitution écrite + point visio (~45–60 min)",
+];
+
+const excludes = [
+	"Pas de blog mensuel ni de production de contenu long",
+	"Pas de netlinking / achat de backlinks",
+	"Pas de campagnes ads (Google / Meta)",
+	"Pas d'abonnement ni de suivi mensuel",
+];
+
+const process = [
+	{
+		title: "Appel gratuit 30 min",
+		text: "Vous me montrez votre site et vos objectifs. Je vous dis si le pack est adapté — et ce qu'il ne couvrira pas.",
+	},
+	{
+		title: "Audit + quick wins",
+		text: "2 à 3 jours de travail : audit SEO/GEO, plan priorisé, et 3 à 5 correctifs concrets déjà appliqués.",
+	},
+	{
+		title: "Restitution — vous décidez",
+		text: "Document écrit + visio. Vous savez quoi faire ensuite, ou pas. Aucun engagement sur la suite.",
+	},
+];
+
+const faq = [
+	{
+		q: "Combien de temps ça prend ?",
+		a: "2 à 3 jours de travail de mon côté. La restitution est planifiée avec vous ; la prestation peut aussi démarrer en janvier si le planning l'impose — la date qui compte est la signature.",
+	},
+	{
+		q: "Faut-il un accès technique ?",
+		a: "Idéalement accès CMS et Google Search Console. Sinon je fais un audit en surface et je vous livre des recommandations actionnables.",
+	},
+	{
+		q: "Et après le 31/12 ?",
+		a: `Le tarif plein est de ${seoGeoPromo.fullPrice} HT. La promo à ${seoGeoPromo.price} HT s'applique uniquement aux signatures avant le ${seoGeoPromo.deadlineLabel}.`,
+	},
+	{
+		q: "Alsace seulement ?",
+		a: "Alsace en priorité, et remote partout en France. Un interlocuteur unique, prix fixe, sans abonnement.",
+	},
+];
+
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Offer",
+		name: "Pack SEO + GEO — démarrage",
+		description:
+			"Audit SEO et GEO, plan priorisé et 3 à 5 quick wins. Prix fixe, sans abonnement.",
+		url: pageUrl,
+		price: "450.00",
+		priceCurrency: "EUR",
+		priceValidUntil: seoGeoPromo.deadlineIso,
+		availability: "https://schema.org/LimitedAvailability",
+		seller: {
+			"@type": "ProfessionalService",
+			name: site.name,
+			url: site.url,
+			email: site.email,
+			founder: { "@type": "Person", name: site.owner },
+		},
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: faq.map((item) => ({
+			"@type": "Question",
+			name: item.q,
+			acceptedAnswer: { "@type": "Answer", text: item.a },
+		})),
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Accueil", item: site.url },
+			{ "@type": "ListItem", position: 2, name: "Pack SEO + GEO", item: pageUrl },
+		],
+	},
+];
+---
+
+<Layout
+  title={`Pack SEO + GEO à ${seoGeoPromo.price} HT | Codelsior — fin d'année`}
+  description={`Audit SEO et GEO, plan priorisé et quick wins à ${seoGeoPromo.price} HT jusqu'au ${seoGeoPromo.deadlineLabel} (au lieu de ${seoGeoPromo.fullPrice} HT). Freelance en Alsace, remote France. Prix fixe, sans abonnement.`}
+  jsonLd={jsonLd}
+>
+  <div class="relative z-20 space-y-24 md:space-y-32">
+    <!-- 1. Hero -->
+    <section class="max-w-4xl mx-auto mt-12 px-7 md:mt-20 lg:px-0">
+      <div class="flex flex-col items-start md:flex-row md:items-center md:gap-12">
+        <div class="w-full md:w-3/5">
+          <p
+            class="mb-4 text-sm font-semibold tracking-wide text-brand dark:text-accent"
+          >
+            {site.name}
+          </p>
+          <h1
+            class="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-5xl text-neutral-900 dark:text-white"
+          >
+            Pack SEO + GEO — audit, plan, quick wins
+          </h1>
+          <p
+            class="max-w-2xl mt-6 text-lg leading-relaxed md:text-xl text-neutral-600 dark:text-neutral-400"
+          >
+            Votre site est en ligne. Est-il trouvé — et correctement cité par
+            les IA ?
+          </p>
+          <p class="mt-4 text-base text-neutral-700 dark:text-neutral-300">
+            <span class="line-through text-neutral-400 dark:text-neutral-500"
+              >{seoGeoPromo.fullPrice} HT</span
+            >
+            <span class="ml-2 text-2xl font-bold text-neutral-900 dark:text-white"
+              >{seoGeoPromo.price} HT</span
+            >
+            <span class="block mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+              jusqu'au {seoGeoPromo.deadlineLabel}. Prix fixe, sans abonnement.
+            </span>
+          </p>
+          <div class="flex flex-col gap-3 mt-8 sm:flex-row sm:items-center">
+            <BookingButton
+              event={seoGeoPromo.calEvent}
+              text="Réserver 30 minutes"
+            />
+            <a
+              href={mailtoHref}
+              class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold duration-300 ease-out border rounded-full border-neutral-300 text-neutral-900 hover:border-neutral-900 dark:border-neutral-700 dark:text-white dark:hover:border-white"
+            >
+              Envoyer l'URL de mon site
+            </a>
+          </div>
+          <p class="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
+            Ou écrivez à {site.email} avec l'URL de votre site.
+          </p>
+        </div>
+        <div class="hidden w-full mt-10 md:block md:w-2/5 md:mt-0">
+          <img
+            src="/assets/images/projects/projet_bonjour_alsace.jpg"
+            alt="Projet web en Alsace — exemple de site local"
+            loading="eager"
+            decoding="auto"
+            class="w-full rounded-2xl"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pour qui -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle eyebrow="Pour qui" title="Sites déjà en ligne, décisions claires" />
+      <p class="max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+        Sites de TPE/PME déjà en ligne, surtout locaux (Alsace et France), qui
+        veulent savoir quoi corriger en priorité — Google
+        <em>et</em> les moteurs génératifs — sans signer un contrat annuel.
+      </p>
+    </section>
+
+    <!-- 3. SEO vs GEO -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle
+        eyebrow="Clarifier"
+        title="SEO et GEO, deux angles, un même socle"
+      />
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+        <div>
+          <h3 class="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            SEO
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base sm:leading-7 dark:text-neutral-400">
+            Être trouvé dans Google — technique, contenu, local. Balises,
+            structure, pages clés, présence locale si pertinent.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            GEO
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base sm:leading-7 dark:text-neutral-400">
+            Être cité correctement par les assistants IA — structure, preuves,
+            FAQ, entités claires (qui / quoi / où).
+          </p>
+        </div>
+      </div>
+      <p class="mt-8 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+        Les deux reposent sur un site clair et crédible.
+      </p>
+    </section>
+
+    <!-- 4. Inclus -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle
+        eyebrow="Inclus"
+        title="Ce que vous obtenez"
+        description="En 2 à 3 jours de travail : un diagnostic actionnable, un plan, et des correctifs déjà faits."
+      />
+      <CheckList items={includes} />
+    </section>
+
+    <!-- 5. Exclus -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle
+        eyebrow="Hors pack"
+        title="Ce qui n'est pas inclus"
+        description="Un pack démarrage borné, pas une prestation annuelle."
+      />
+      <ul class="space-y-2">
+        {
+          excludes.map((item) => (
+            <li class="flex items-start gap-2 text-sm text-neutral-700 dark:text-neutral-300">
+              <span
+                class="flex-none mt-0.5 text-neutral-400 dark:text-neutral-500"
+                aria-hidden="true"
+              >
+                —
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 6. Prix & conditions -->
+    <section id="prix" class="max-w-4xl mx-auto scroll-mt-24 px-7 lg:px-0">
+      <div
+        class="relative overflow-hidden border-2 rounded-3xl border-brand dark:border-accent"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-5">
+          <div
+            class="p-8 text-white md:col-span-2 bg-brand dark:bg-neutral-900 dark:text-neutral-100"
+          >
+            <p class="text-xs font-semibold tracking-widest uppercase text-accent">
+              Offre de démarrage
+            </p>
+            <h2 class="mt-2 text-2xl font-bold">Pack SEO + GEO</h2>
+            <p class="mt-1 text-sm text-white/70 dark:text-neutral-400">
+              2 à 3 jours · signature avant {seoGeoPromo.deadlineLabel}
+            </p>
+            <div class="mt-6">
+              <p class="text-sm line-through text-white/60 dark:text-neutral-500">
+                {seoGeoPromo.fullPrice} HT
+              </p>
+              <p class="text-4xl font-bold">
+                {seoGeoPromo.price}
+                <span class="text-base font-medium"> HT</span>
+              </p>
+              <p
+                class="inline-block px-2 py-1 mt-2 text-xs font-semibold rounded-full bg-accent text-brand"
+              >
+                −50 % jusqu'au {seoGeoPromo.deadlineLabel}
+              </p>
+            </div>
+          </div>
+          <div class="p-8 bg-white md:col-span-3 dark:bg-neutral-950">
+            <p class="mb-4 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              Conditions
+            </p>
+            <CheckList
+              items={[
+                `Signature (devis signé) avant le ${seoGeoPromo.deadlineLabel}`,
+                "Prestation planifiable ensuite (y compris janvier)",
+                "Paiement 50 % à la commande, 50 % à la restitution",
+                "Un site = un pack ; multi-sites = devis adapté",
+              ]}
+            />
+            <BookingButton
+              event={seoGeoPromo.calEvent}
+              text="En parler lors d'un appel gratuit"
+              class="mt-6"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Comment ça se passe -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle eyebrow="Méthode" title="Comment ça se passe" />
+      <ItemGrid items={process} numbered />
+    </section>
+
+    <!-- 8. Distinction vs offres IA -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle
+        eyebrow="Autre entrée"
+        title="Pas le Diagnostic IA ni la Formation IA"
+      />
+      <p class="max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+        Autre entrée que le Diagnostic IA (processus internes) ou la Formation
+        IA : ici on travaille la
+        <strong class="font-semibold text-neutral-900 dark:text-white"
+          >visibilité de votre site</strong
+        >.
+      </p>
+      <div class="flex flex-wrap gap-4 mt-5 text-sm font-semibold">
+        <a
+          href="/services/pme-alsace"
+          class="text-brand dark:text-accent hover:underline"
+        >
+          Offre TPE/PME Alsace →
+        </a>
+        <a href="/services" class="text-brand dark:text-accent hover:underline">
+          Tous les services →
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <SectionTitle eyebrow="FAQ" title="Questions fréquentes" />
+      <Faq items={faq} />
+    </section>
+
+    <!-- 10. CTA final -->
+    <CtaBanner
+      title={`Pack SEO + GEO à ${seoGeoPromo.price} HT jusqu'au ${seoGeoPromo.deadlineLabel}`}
+      text={`Au lieu de ${seoGeoPromo.fullPrice} HT. 30 minutes pour voir si le pack convient — ou envoyez l'URL de votre site à ${site.email}.`}
+      event={seoGeoPromo.calEvent}
+    />
+  </div>
+</Layout>

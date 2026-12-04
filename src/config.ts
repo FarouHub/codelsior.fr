@@ -15,6 +15,20 @@ export const site = {
 	launchSlots: 3,
 };
 
+// Promo fin d'année SEO/GEO. Passer `active` à false après le 31/12/2026
+// pour retirer les liens nav/footer/encarts (la page peut rester en tarif plein).
+export const seoGeoPromo = {
+	active: true,
+	path: "/offre-seo-geo",
+	aliasPath: "/promo-fin-annee",
+	menuLabel: "SEO/GEO — pack démarrage",
+	price: "450 €",
+	fullPrice: "900 €",
+	deadlineLabel: "31/12/2026",
+	deadlineIso: "2026-12-31",
+	calEvent: "decouverte",
+};
+
 // Prise de RDV : un type d'événement Cal.com par service. Remplacer
 // `base` par l'URL du compte Cal.com une fois créé, et garder des slugs
 // d'événements identiques à ceux configurés dans Cal.com.

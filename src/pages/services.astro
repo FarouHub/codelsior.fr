@@ -2,6 +2,7 @@
 import CtaBanner from "../components/landing/cta-banner.astro";
 import ServicesGrid from "../components/landing/services-grid.astro";
 import PageHeading from "../components/page-heading.astro";
+import { seoGeoPromo } from "../config";
 import Layout from "../layouts/main.astro";
 ---
 
@@ -15,6 +16,21 @@ import Layout from "../layouts/main.astro";
         title="Mes services"
         description="Quatre façons de travailler ensemble, de l'automatisation d'une PME alsacienne au renfort d'une équipe tech. Chacune commence par un appel découverte gratuit de 30 minutes."
       />
+      {
+        seoGeoPromo.active && (
+          <p class="mt-6 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Aussi disponible jusqu'au {seoGeoPromo.deadlineLabel} :{" "}
+            <a
+              href={seoGeoPromo.path}
+              class="font-semibold text-brand dark:text-accent hover:underline"
+            >
+              pack SEO + GEO à {seoGeoPromo.price} HT
+            </a>{" "}
+            (au lieu de {seoGeoPromo.fullPrice} HT) — audit, plan priorisé,
+            quick wins.
+          </p>
+        )
+      }
       <div class="mt-12">
         <ServicesGrid includeFeatured />
       </div>

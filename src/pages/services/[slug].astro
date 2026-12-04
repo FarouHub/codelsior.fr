@@ -19,7 +19,7 @@ import SectionTitle from "../../components/landing/section-title.astro";
 import ServiceCard from "../../components/landing/service-card.astro";
 import Testimonials from "../../components/landing/testimonials.astro";
 import Project from "../../components/project.astro";
-import { site } from "../../config";
+import { seoGeoPromo, site } from "../../config";
 import Layout from "../../layouts/main.astro";
 
 export function getStaticPaths() {
@@ -154,6 +154,22 @@ const jsonLd = [
         </span>
         {site.availability} · {site.area}
       </p>
+      {
+        seoGeoPromo.active && service.slug === "pme-alsace" && (
+          <p class="max-w-2xl p-4 mt-8 text-sm leading-relaxed border-l-2 border-accent text-neutral-600 dark:text-neutral-400">
+            Aussi disponible :{" "}
+            <a
+              href={seoGeoPromo.path}
+              class="font-semibold text-brand dark:text-accent hover:underline"
+            >
+              pack SEO + GEO à {seoGeoPromo.price} HT
+            </a>{" "}
+            jusqu'au {seoGeoPromo.deadlineLabel} — pour la visibilité de votre
+            site (Google et assistants IA), en complément de l'automatisation
+            interne.
+          </p>
+        )
+      }
     </section>
 
     <section class="max-w-4xl mx-auto px-7 lg:px-0">

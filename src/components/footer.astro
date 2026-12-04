@@ -3,7 +3,7 @@ import menus from "../collections/menu.json";
 import { services, serviceUrl } from "../collections/services";
 import BookingButton from "../components/landing/booking-button.astro";
 import Logo from "../components/logo.astro";
-import { site } from "../config";
+import { seoGeoPromo, site } from "../config";
 ---
 
 <footer
@@ -44,6 +44,18 @@ import { site } from "../config";
               </a>
             </li>
           ))
+        }
+        {
+          seoGeoPromo.active && (
+            <li>
+              <a
+                href={seoGeoPromo.path}
+                class="text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+              >
+                {seoGeoPromo.menuLabel}
+              </a>
+            </li>
+          )
         }
       </ul>
     </div>

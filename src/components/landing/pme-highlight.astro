@@ -2,6 +2,7 @@
 // Bloc d'appel de l'offre TPE/PME, affiché sur la home juste après le hero.
 // Les offres et les prix viennent du service `featured` de la collection.
 import { featuredService, serviceUrl } from "../../collections/services";
+import { seoGeoPromo } from "../../config";
 import BookingButton from "./booking-button.astro";
 ---
 
@@ -40,6 +41,18 @@ import BookingButton from "./booking-button.astro";
                 </div>
               ))}
             </dl>
+          )}
+          {seoGeoPromo.active && (
+            <p class="mt-5 text-sm text-neutral-600 dark:text-neutral-400">
+              Aussi :{" "}
+              <a
+                href={seoGeoPromo.path}
+                class="font-semibold text-brand dark:text-accent hover:underline"
+              >
+                pack SEO + GEO à {seoGeoPromo.price} HT
+              </a>{" "}
+              jusqu'au {seoGeoPromo.deadlineLabel}.
+            </p>
           )}
           <div class="flex flex-col gap-3 mt-8 sm:flex-row sm:items-center">
             <a

@@ -3,6 +3,7 @@ import menus from "../collections/menu.json";
 import { services, serviceUrl } from "../collections/services";
 import BookingButton from "../components/landing/booking-button.astro";
 import Logo from "../components/logo.astro";
+import { seoGeoPromo } from "../config";
 ---
 
 <!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
@@ -88,6 +89,14 @@ import Logo from "../components/logo.astro";
                         {service.menuLabel}
                       </a>
                     ))}
+                    {seoGeoPromo.active && (
+                      <a
+                        href={seoGeoPromo.path}
+                        class="block px-3 py-1.5 text-xs text-center md:text-sm md:text-left rounded-lg md:hover:bg-neutral-100 md:dark:hover:bg-neutral-900 hover:text-neutral-900 dark:hover:text-white"
+                      >
+                        {seoGeoPromo.menuLabel}
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

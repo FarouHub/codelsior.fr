@@ -245,11 +245,11 @@ export const services: Service[] = [
 		icon: icons.sparkles,
 		seoTitle: "Logiciel sur mesure et automatisation IA pour PME | Codelsior",
 		metaDescription:
-			"Back-office, portail client, outil métier, automatisation des tâches répétitives : je développe avec l'IA les outils qui vous manquent, jusqu'à 10× moins cher qu'une agence. Freelance en Alsace, partout en France.",
+			"Back-office, portail client, outil métier, automatisation des tâches répétitives : je développe avec l'IA les outils qui vous manquent, tout en gardant votre budget sous contrôle. Freelance en Alsace, partout en France.",
 		headline:
 			"Le projet que vous repoussez, les tâches que vous ne ferez plus.",
 		subheadline:
-			"Back-office, portail client, outil de devis, saisie de factures, relances, ressaisies entre logiciels… Grâce au développement assisté par l'IA, je livre des outils sur mesure et des automatisations en quelques semaines, jusqu'à 10× moins cher qu'une agence.",
+			"Back-office, portail client, outil de devis, saisie de factures, relances, ressaisies entre logiciels… Grâce au développement assisté par l'IA, je livre des outils sur mesure et des automatisations en quelques semaines, tout en gardant votre budget sous contrôle.",
 		audience:
 			"Dirigeants de PME, responsables métier, DAF et responsables des opérations",
 		pains: [
@@ -390,7 +390,7 @@ export const services: Service[] = [
 		slug: "souverainete-open-source",
 		menuLabel: "Souveraineté et open source",
 		cardText:
-			"Hébergement en France ou en Europe, sortie des licences propriétaires, à commencer par votre e-commerce et votre ERP.",
+			"Hébergement en France ou en Europe, sortie des licences propriétaires.",
 		icon: icons.shield,
 		seoTitle:
 			"Souveraineté numérique et migration open source (e-commerce, ERP) | Codelsior",
@@ -398,7 +398,7 @@ export const services: Service[] = [
 			"Licences qui explosent, données hors d'Europe, dépendance à un éditeur : je vous aide à migrer vers l'open source et un hébergement en France ou en Europe, e-commerce et ERP en tête. Diagnostic dès 1 200 € HT.",
 		headline: "Reprenez le contrôle de vos données et de vos licences.",
 		subheadline:
-			"Données hébergées hors d'Europe, abonnements qui augmentent chaque année, éditeur qui décide à votre place… Je vous accompagne vers l'open source et un hébergement en France ou en Europe, à commencer par votre e-commerce et votre ERP.",
+			"Données hébergées hors d'Europe, abonnements qui augmentent chaque année, éditeur qui décide à votre place… Je vous accompagne vers l'open source et un hébergement en France ou en Europe.",
 		audience: "PME, ETI, collectivités et acteurs publics",
 		pains: [
 			{
@@ -421,7 +421,7 @@ export const services: Service[] = [
 			},
 			{
 				title: "E-commerce open source",
-				text: "Migration vers Sylius, Magento Open Source ou PrestaShop : catalogue, clients, commandes et référencement repris.",
+				text: "Migration vers Sylius : catalogue, clients, commandes et référencement repris.",
 			},
 			{
 				title: "ERP et gestion",

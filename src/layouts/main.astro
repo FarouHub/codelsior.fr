@@ -1,19 +1,22 @@
 ---
+import "../assets/css/main.css";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
-import SquareLines from "../components/square-lines.astro";
 import { site, umami } from "../config";
 
 interface Props {
 	title: string;
 	description?: string;
 	jsonLd?: object[];
+	/** Le premier bloc passe sous l'en-tête (bandeau d'accueil). */
+	bleed?: boolean;
 }
 
 const {
 	title,
 	description = "Développeur freelance senior augmenté par l'IA : logiciels sur mesure, automatisation, souveraineté numérique, renfort d'équipe et DevOps. Alsace, partout en France.",
 	jsonLd = [],
+	bleed = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL("/assets/images/cover.png", site.url).href;
@@ -24,6 +27,7 @@ const ogImage = new URL("/assets/images/cover.png", site.url).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -45,36 +49,24 @@ const ogImage = new URL("/assets/images/cover.png", site.url).href;
         <script is:inline defer src={umami.src} data-website-id={umami.websiteId} />
       )
     }
-
-    <!-- Used to add dark mode right away, adding here prevents any flicker -->
-    <script is:inline>
-      if (typeof Storage !== 'undefined') {
-        if (
-          localStorage.getItem('dark_mode') &&
-          localStorage.getItem('dark_mode') == 'true'
-        ) {
-          document.documentElement.classList.add('dark')
-        }
-      }
-    </script>
-
-    <style>
-      .prose img {
-        border-radius: 20px;
-      }
-    </style>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/assets/images/favicon.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png" />
-    <script src="../assets/css/main.css"></script>
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
-  <body class="antialiased bg-white dark:bg-neutral-950">
-    <SquareLines />
+  <body class="flex min-h-dvh flex-col bg-bg font-sans text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-button focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-accent-ink"
+    >
+      Aller au contenu
+    </a>
     <Header />
-    <slot />
+    {!bleed && <div class="h-[4.5625rem]" aria-hidden="true"></div>}
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
     <Footer />
-    <script src="../assets/js/main.js"></script>
     <script src="../assets/js/cal.js"></script>
     <Fragment set:html={import.meta.env.FOOTER_INJECT} />
   </body>

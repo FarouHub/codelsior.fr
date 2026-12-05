@@ -1,86 +1,207 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Le thème Zippy est clair. Les classes dark: héritées ne s'activent que si .dark est posé. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Couleurs du logo : bleu marine et turquoise. */
-@theme {
-  --color-brand: #13295b;
-  --color-brand-light: #1f3f85;
-  --color-accent: #2ee6c6;
-  --color-accent-dark: #0d9488;
+/*
+ * Thème Zippy (aymu-dev/zippy-astro-template), adapté à Codelsior.
+ * Inter Variable est servie depuis /fonts (SIL Open Font License, voir OFL.txt).
+ */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-html {
-  scroll-behavior: smooth;
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme static {
+  --color-bg: #ffffff;
+  --color-hero: #f3f7fa;
+  --color-surface: #f5f7f9;
+  --color-surface-2: #eceff3;
+  --color-line: #e6e9ee;
+  --color-ink: #0c1523;
+  --color-ink-strong: #070b18;
+  --color-ink-muted: #3b4147;
+  --color-ink-soft: #626a75;
+  --color-accent: #4c3cff;
+  --color-accent-ink: #ffffff;
+  --color-accent-light: #b4adff;
+  --color-accent-soft: #edebff;
+  --color-brand: #4c3cff;
+  --color-brand-light: #3a2ad4;
+  --color-accent-dark: #3a2ad4;
+  --color-heading-from: #0c0f23;
+  --color-heading-to: #6a6d85;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-button: 12px;
+  --radius-card: 10px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .site-wrap {
+    width: min(78.75rem, calc(100% - 3rem));
+    margin-inline: auto;
+  }
+
+  @media (min-width: 810px) {
+    .site-wrap {
+      width: min(78.75rem, calc(100% - 5.25rem));
+    }
+  }
+
+  .heading-gradient {
+    background-image: linear-gradient(282deg, var(--color-heading-to) 0%, var(--color-heading-from) 100%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-button);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: -0.019em;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover {
+      transform: none;
+    }
+  }
+
+  .btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .btn-accent:hover {
+    background-color: var(--color-brand-light);
+  }
+
+  .btn-ink {
+    background-color: var(--color-ink);
+    color: var(--color-accent-ink);
+  }
+
+  .btn-ink:hover {
+    background-color: var(--color-ink-strong);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.prose {
+  --tw-prose-body: var(--color-ink-muted);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-ink-soft);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-bullets: var(--color-ink-soft);
+  --tw-prose-counters: var(--color-ink-soft);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+}
+
+.prose img {
+  border-radius: var(--radius-panel);
 }
 
 details > summary::-webkit-details-marker {
   display: none;
-}
-
-.prose img {
-  border-radius: 30px;
-}
-
-#sun {
-  transform: translate3d(0, 0px, 0);
-}
-
-#moon {
-  transform: translate3d(0, 0px, 0);
-}
-
-#darkToggle:hover #sun {
-  transform: translate3d(0, 10px, 0);
-}
-
-#darkToggle:hover #moon {
-  transform: translate3d(0, 10px, 0);
-}
-
-html.dark #darkToggle:hover .horizon {
-  border-color: #718096 !important;
-}
-
-html.dark {
-    color-scheme: dark;
-}
-
-.horizon .setting {
-  animation: 1s ease 0s 1 setting;
-}
-
-.horizon .rising {
-  animation: 1s ease 0s 1 rising;
-}
-
-@keyframes setting {
-  0% {
-    transform: translate3d(0, 10px, 0)
-  }
-
-  40% {
-    transform: translate3d(0, -2px, 0)
-  }
-
-  to {
-    transform: translate3d(0, 30px, 0)
-  }
-}
-
-@keyframes rising {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 30px, 0)
-  }
-
-  40% {
-    opacity: 1;
-    transform: translate3d(0, -2px, 0)
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 10, 0)
-  }
 }

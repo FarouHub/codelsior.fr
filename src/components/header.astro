@@ -1,146 +1,160 @@
 ---
 import menus from "../collections/menu.json";
 import { services, serviceUrl } from "../collections/services";
-import BookingButton from "../components/landing/booking-button.astro";
-import Logo from "../components/logo.astro";
+import BookingButton from "./landing/booking-button.astro";
+import Logo from "./logo.astro";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (url: string) => pathname === (url.replace(/\/$/, "") || "/");
 ---
 
-<!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
-<div class="relative w-full h-20 opacity-0 pointer-events-none"></div>
-<header id="header" class="absolute top-0 z-50 w-full h-20">
-  <div
-    class="flex items-center justify-between h-full max-w-5xl pl-6 pr-4 mx-auto border-b border-l-0 border-r-0 border-transparent select-none lg:border-r lg:border-l lg:rounded-b-xl"
-  >
+<header id="header" class="absolute inset-x-0 top-0 z-50 bg-transparent">
+  <div class="site-wrap flex h-[4.5625rem] items-center gap-4">
     <Logo />
-    <div
-      id="mobileMenuBackground"
-      onclick="closeMobileMenu()"
-      class="fixed inset-0 z-20 hidden w-screen h-screen duration-300 ease-out bg-white/90 dark:bg-neutral-950/90"
-    >
-    </div>
-    <nav
-      class="relative z-30 flex flex-row-reverse justify-start w-full text-sm md:justify-end text-neutral-500 dark:text-neutral-400 md:flex-row"
-    >
-      <div
-        id="openMenu"
-        class="flex flex-col items-end justify-center w-6 h-6 ml-4 cursor-pointer md:hidden"
-      >
-        <svg
-          class="w-8 h-8 dark:text-neutral-200"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          stroke="currentColor"><path d="M4 8h16M4 16h16"></path></svg
-        >
-      </div>
-
-      <div
-        id="closeMenu"
-        class="flex flex-col items-end justify-center w-6 h-6 ml-4 -translate-x-1 cursor-pointer md:hidden"
-      >
-        <svg
-          class="w-6 h-6 text-neutral-600 dark:text-neutral-200"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          stroke="currentColor"><path d="M6 18L18 6M6 6l12 12"></path></svg
-        >
-      </div>
-      <div
-        id="menu"
-        class="fixed top-[75px] ease-out duration-300 md:top-0 w-full left-0 md:py-0 pt-7 pb-4 dm:mx-0 z-40 flex-col items-end justify-start hidden h-auto text-sm md:text-base md:h-auto md:relative md:flex-row md:flex md:w-auto md:pr-0 md:pt-0"
-      >
-        <div
-          class="absolute inset-0 top-0 right-0 block w-full h-full px-3 md:hidden"
-        >
-          <div
-            class="relative w-full h-full bg-white border border-dashed border-neutral-300 dark:border-neutral-700 backdrop-blur-sm rounded-xl dark:bg-neutral-950"
-          >
-          </div>
-        </div>
-        {
-          menus.map((menu) => {
-            const link = (
+    <nav class="ml-auto hidden items-center gap-7 lg:flex" aria-label="Principal">
+      {
+        menus.map((menu) => {
+          const current = isCurrent(menu.url);
+          const linkClass =
+            "text-base font-medium tracking-[-0.019em] text-ink no-underline transition-colors hover:text-accent";
+          if (menu.url !== "/services") {
+            return (
               <a
                 href={menu.url}
-                class="relative flex items-center justify-center w-full px-3 py-2 font-medium tracking-wide text-center duration-200 ease-out md:py-0 md:mb-0 md:w-auto hover:text-neutral-900 dark:hover:text-white"
+                class={linkClass}
+                aria-current={current ? "page" : undefined}
               >
                 {menu.name}
               </a>
-            )
-            if (menu.url !== "/services") return link
-            // Sous-menu des services : liste à plat sur mobile, panneau
-            // déroulant au survol sur desktop.
-            return (
-              <div class="relative w-full group md:w-auto">
-                {link}
-                <div class="md:absolute md:left-1/2 md:-translate-x-1/2 md:top-full md:pt-4 md:hidden md:group-hover:block md:group-focus-within:block">
-                  <div class="pb-2 md:w-80 md:p-3 md:bg-white md:border md:shadow-xl md:dark:bg-neutral-950 md:rounded-xl md:border-neutral-200 md:dark:border-neutral-800">
-                    {services.map((service) => (
-                      <a
-                        href={serviceUrl(service)}
-                        class="block px-3 py-1.5 text-xs text-center md:text-sm md:text-left rounded-lg md:hover:bg-neutral-100 md:dark:hover:bg-neutral-900 hover:text-neutral-900 dark:hover:text-white"
-                      >
-                        {service.menuLabel}
-                      </a>
-                    ))}
-                  </div>
+            );
+          }
+          return (
+            <div class="group relative">
+              <a
+                href={menu.url}
+                class:list={[linkClass, "inline-flex items-center gap-1.5"]}
+                aria-current={current ? "page" : undefined}
+              >
+                {menu.name}
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                  <path
+                    d="M2.5 4.5 6 8l3.5-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <div class="invisible absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div class="rounded-panel border border-line bg-white p-2">
+                  {services.map((service) => (
+                    <a
+                      href={serviceUrl(service)}
+                      class="block rounded-[0.75rem] px-3 py-2 text-sm font-medium text-ink no-underline hover:bg-surface"
+                    >
+                      {service.menuLabel}
+                    </a>
+                  ))}
                 </div>
               </div>
-            )
-          })
-        }
-        <div class="relative flex justify-center w-full pt-3 md:hidden">
-          <BookingButton text="Prendre RDV" />
-        </div>
-      </div>
-      <BookingButton
-        text="Prendre RDV"
-        class="hidden! md:inline-flex! px-4! py-2! ml-4 text-xs! whitespace-nowrap"
-      />
-      <div
-        id="darkToggle"
-        class="relative flex items-center pl-6 ml-4 font-medium tracking-wide cursor-pointer text-neutral-800 group dark:text-white"
-      >
-        <div
-          class="absolute left-0 flex items-center justify-center w-6 h-6 overflow-hidden border-b border-transparent horizon group-hover:border-neutral-600"
-        >
-          <svg
-            class="absolute w-6 h-6 transition duration-700 transform ease"
-            id="sun"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            ><path
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-            ></path></svg
-          >
-          <svg
-            class="absolute hidden w-6 h-6 transition duration-700 transform ease"
-            id="moon"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            ><path
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            ></path></svg
-          >
-        </div>
-        <span class="hidden xl:inline-block">
-          <span id="dayText" class="ml-2">Mode clair</span>
-          <span id="nightText" class="hidden ml-2">Mode nuit</span>
-        </span>
-      </div>
+            </div>
+          );
+        })
+      }
     </nav>
+    <BookingButton text="Prendre RDV" class="ml-2 hidden min-h-11 px-4 text-sm lg:inline-flex" />
+    <button
+      id="openMenu"
+      type="button"
+      class="ml-auto inline-flex size-11 items-center justify-center text-ink lg:hidden"
+      aria-label="Ouvrir le menu"
+    >
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" d="M4 8h16M4 16h16"></path>
+      </svg>
+    </button>
+    <button
+      id="closeMenu"
+      type="button"
+      class="ml-auto hidden size-11 items-center justify-center text-ink lg:hidden"
+      aria-label="Fermer le menu"
+    >
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M6 18 18 6"></path>
+      </svg>
+    </button>
   </div>
 </header>
+
+<div id="mobileMenuBackground" class="fixed inset-0 z-40 hidden bg-ink/30 lg:hidden"></div>
+<div
+  id="menu"
+  class="fixed top-0 right-0 z-40 hidden h-dvh w-[min(22rem,100%)] overflow-y-auto bg-white px-6 pt-24 pb-10 lg:hidden"
+>
+  <nav class="grid gap-1" aria-label="Menu mobile">
+    {
+      menus.map((menu) => (
+        <a
+          href={menu.url}
+          class="rounded-[0.75rem] px-3 py-3 text-lg font-semibold text-ink no-underline hover:bg-surface"
+          aria-current={isCurrent(menu.url) ? "page" : undefined}
+        >
+          {menu.name}
+        </a>
+      ))
+    }
+    <p class="mt-6 px-3 text-sm font-semibold text-ink-soft">Services</p>
+    {
+      services.map((service) => (
+        <a
+          href={serviceUrl(service)}
+          class="rounded-[0.75rem] px-3 py-2 text-base text-ink-muted no-underline hover:bg-surface hover:text-ink"
+        >
+          {service.menuLabel}
+        </a>
+      ))
+    }
+    <div class="mt-6">
+      <BookingButton text="Prendre RDV" class="w-full" />
+    </div>
+  </nav>
+</div>
+<script is:inline>
+  function initMobileMenu() {
+  const openBtn = document.getElementById("openMenu");
+  const closeBtn = document.getElementById("closeMenu");
+  const menu = document.getElementById("menu");
+  const backdrop = document.getElementById("mobileMenuBackground");
+  if (!openBtn || !closeBtn || !menu || !backdrop) return;
+    const open = () => {
+      openBtn.classList.add("hidden");
+      closeBtn.classList.remove("hidden");
+      closeBtn.classList.add("inline-flex");
+      menu.classList.remove("hidden");
+      backdrop.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      closeBtn.focus();
+    };
+    const close = () => {
+      closeBtn.classList.add("hidden");
+      closeBtn.classList.remove("inline-flex");
+      openBtn.classList.remove("hidden");
+      menu.classList.add("hidden");
+      backdrop.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    };
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", close);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close();
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMobileMenu);
+  } else {
+    initMobileMenu();
+  }
+</script>

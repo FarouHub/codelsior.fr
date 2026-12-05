@@ -18,6 +18,9 @@ export interface Offer {
 	priceDetail?: string;
 	includes: string[];
 	note?: string;
+	// Offre proposée en complément, pas dans la grille d'entrée
+	// (ex. formation IA à côté du diagnostic et du chantier).
+	optional?: boolean;
 }
 
 export interface ComparisonRow {
@@ -49,6 +52,8 @@ export interface Service {
 	// Paragraphes libres insérés après les livrables (ex. « pourquoi sur
 	// site », « sortir des licences propriétaires »).
 	prose?: Item[];
+	// Cas type, clairement présenté comme un schéma récurrent, pas un client nommé.
+	typicalCase?: Item;
 	// Une offre de démarrage unique, ou plusieurs offres à prix fixe
 	// présentées en grille (`offer-grid.astro`).
 	offer?: Offer;
@@ -86,7 +91,7 @@ export const services: Service[] = [
 	{
 		slug: "pme-alsace",
 		featured: true,
-		menuLabel: "Pour les TPE et PME d'Alsace",
+		menuLabel: "Offre TPE/PME",
 		cardText:
 			"Je viens dans vos locaux une demi-journée, je repère ce qui vous fait perdre du temps, et je l'automatise. Prix fixes, annoncés d'avance.",
 		icon: icons.bolt,
@@ -163,6 +168,10 @@ export const services: Service[] = [
 				text: "Beaucoup de TPE et de PME paient chaque mois des abonnements pour des logiciels qu'elles utilisent à 20 %. Quand c'est pertinent, je vous montre l'équivalent open source : gestion, boutique en ligne, partage de fichiers, messagerie d'équipe. Les logiciels sont sans licence, il reste à les héberger et à les maintenir — je chiffre le coût réel pour que vous compariez honnêtement, plutôt que de remplacer un abonnement par un autre. Vos données restent en France ou en Europe.",
 			},
 		],
+		typicalCase: {
+			title: "Un cas type, celui que je vois le plus souvent",
+			text: "Une TPE de 8 à 15 personnes, artisanat, négoce ou services. Quelqu'un — souvent le dirigeant — passe 2 à 4 heures par semaine à relancer des factures et à recopier des devis dans le logiciel de gestion. Le diagnostic pose un chiffre sur ces heures. Le premier chantier, ce sont presque toujours les relances ou la ressaisie : livré en quelques jours, utilisé tout de suite. Ce n'est pas un client nommé : c'est le schéma qui revient dans la plupart des visites.",
+		},
 		offers: [
 			{
 				name: "Diagnostic IA sur site",
@@ -177,17 +186,6 @@ export const services: Service[] = [
 				note: "Montant déduit si vous me confiez le premier chantier d'automatisation.",
 			},
 			{
-				name: "Formation IA sur site",
-				duration: "1 journée",
-				price: "900 €",
-				includes: [
-					"Une journée sur site, pour 4 à 8 personnes",
-					"Des cas concrets tirés de votre métier, pas des exemples génériques",
-					"Les bons usages, et ce qu'il ne faut jamais confier à une IA",
-					"Un mémo écrit remis à chaque participant",
-				],
-			},
-			{
 				name: "Chantier d'automatisation",
 				duration: "2 à 4 jours",
 				price: "1 500 à 3 000 €",
@@ -197,6 +195,19 @@ export const services: Service[] = [
 					"Livré en 2 à 4 jours",
 					"Vos équipes formées à l'utiliser",
 					"Un mois de suivi inclus",
+				],
+				note: "Un process qui tourne, pas un logiciel complet. Pour un back-office ou un portail client, voyez l'offre logiciel sur mesure.",
+			},
+			{
+				name: "Formation IA sur site",
+				duration: "1 journée",
+				price: "900 €",
+				optional: true,
+				includes: [
+					"Une journée sur site, pour 4 à 8 personnes",
+					"Des cas concrets tirés de votre métier, pas des exemples génériques",
+					"Les bons usages, et ce qu'il ne faut jamais confier à une IA",
+					"Un mémo écrit remis à chaque participant",
 				],
 			},
 		],
@@ -315,7 +326,6 @@ export const services: Service[] = [
 			name: "Cadrage + prototype cliquable",
 			duration: "5 jours",
 			price: "3 500 €",
-			launchPrice: "2 900 €",
 			includes: [
 				"Atelier de cadrage (½ journée) avec vos équipes",
 				"Maquette cliquable des écrans clés",
@@ -323,7 +333,7 @@ export const services: Service[] = [
 				"Automatisations identifiées et chiffrées en heures gagnées",
 				"Recommandations d'architecture et d'hébergement",
 			],
-			note: "Montant intégralement déduit si vous lancez le développement avec moi.",
+			note: "Montant intégralement déduit si vous lancez le développement avec moi. Le cadrage dessine l'outil : pour automatiser un seul process en quelques jours, l'offre TPE/PME est plus directe.",
 		},
 		comparison: {
 			rows: [
@@ -388,6 +398,7 @@ export const services: Service[] = [
 	},
 	{
 		slug: "souverainete-open-source",
+		secondary: true,
 		menuLabel: "Souveraineté et open source",
 		cardText:
 			"Hébergement en France ou en Europe, sortie des licences propriétaires.",
@@ -395,7 +406,7 @@ export const services: Service[] = [
 		seoTitle:
 			"Souveraineté numérique et migration open source (e-commerce, ERP) | Codelsior",
 		metaDescription:
-			"Licences qui explosent, données hors d'Europe, dépendance à un éditeur : je vous aide à migrer vers l'open source et un hébergement en France ou en Europe, e-commerce et ERP en tête. Diagnostic dès 1 200 € HT.",
+			"Licences qui explosent, données hors d'Europe, dépendance à un éditeur : je vous aide à migrer vers l'open source et un hébergement en France ou en Europe, e-commerce et ERP en tête. Diagnostic à 1 500 € HT.",
 		headline: "Reprenez le contrôle de vos données et de vos licences.",
 		subheadline:
 			"Données hébergées hors d'Europe, abonnements qui augmentent chaque année, éditeur qui décide à votre place… Je vous accompagne vers l'open source et un hébergement en France ou en Europe.",
@@ -459,7 +470,6 @@ export const services: Service[] = [
 			name: "Diagnostic souveraineté et licences",
 			duration: "2 à 4 jours",
 			price: "1 500 €",
-			launchPrice: "1 200 €",
 			priceDetail:
 				"pour une TPE (moins de 10 postes) · 2 400 € HT pour une PME ou une collectivité (10 à 50 postes)",
 			includes: [
@@ -575,7 +585,6 @@ export const services: Service[] = [
 			name: "Audit infra et sécurité",
 			duration: "1 jour",
 			price: "1 190 €",
-			launchPrice: "950 €",
 			priceDetail:
 				"pour 1 serveur ou 1 stack · +450 € HT par serveur supplémentaire",
 			includes: [

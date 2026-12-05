@@ -15,11 +15,19 @@ const {
 	event,
 	ctaText = "Réserver un échange de 30 min",
 } = Astro.props;
+
+const entryOffers = offers.filter((offer) => !offer.optional);
+const optionalOffers = offers.filter((offer) => offer.optional);
 ---
 
-<div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+<div
+  class:list={[
+    "grid grid-cols-1 gap-5",
+    entryOffers.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2",
+  ]}
+>
   {
-    offers.map((offer, index) => (
+    entryOffers.map((offer, index) => (
       <div
         class:list={[
           "flex flex-col p-6 bg-white border rounded-2xl dark:bg-neutral-950",
@@ -62,6 +70,29 @@ const {
     ))
   }
 </div>
+{
+  optionalOffers.length > 0 && (
+    <div class="mt-5 space-y-4">
+      {optionalOffers.map((offer) => (
+        <div class="flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-surface p-6 sm:flex-row sm:items-start sm:justify-between dark:border-neutral-800 dark:bg-neutral-950">
+          <div class="max-w-xl">
+            <p class="text-xs font-semibold tracking-widest uppercase text-ink-soft">
+              En option · {offer.duration}
+            </p>
+            <h3 class="mt-2 text-lg font-bold text-neutral-900 dark:text-neutral-100">
+              {offer.name}
+            </h3>
+            <CheckList items={offer.includes} class="mt-4" />
+          </div>
+          <p class="shrink-0 text-2xl font-bold text-neutral-900 dark:text-white">
+            {offer.price}
+            <span class="text-sm font-medium text-neutral-500"> HT</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  )
+}
 <div
   class="flex flex-col items-center gap-3 mt-8 sm:flex-row sm:justify-center"
 >

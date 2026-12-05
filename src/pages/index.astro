@@ -1,6 +1,11 @@
 ---
 import experiences from "../collections/experiences.json";
-import { services, serviceUrl } from "../collections/services";
+import {
+	featuredService,
+	secondaryServices,
+	services,
+	serviceUrl,
+} from "../collections/services";
 import Projects from "../components/home/projects.astro";
 import Writings from "../components/home/writings.astro";
 import BookingButton from "../components/landing/booking-button.astro";
@@ -8,7 +13,7 @@ import CtaBanner from "../components/landing/cta-banner.astro";
 import ItemGrid from "../components/landing/item-grid.astro";
 import PmeHighlight from "../components/landing/pme-highlight.astro";
 import SectionTitle from "../components/landing/section-title.astro";
-import ServicesGrid from "../components/landing/services-grid.astro";
+import ServiceCard from "../components/landing/service-card.astro";
 import { site } from "../config";
 import Layout from "../layouts/main.astro";
 
@@ -48,7 +53,7 @@ const steps = [
 	},
 	{
 		title: "Une offre de démarrage à prix fixe",
-		text: "Prototype, audit ou diagnostic : un premier livrable concret, sans engagement sur la suite.",
+		text: "Diagnostic, chantier ou prototype : un premier livrable concret, sans engagement sur la suite.",
 	},
 	{
 		title: "Réalisation et suivi",
@@ -91,8 +96,8 @@ const jsonLd = [
 
 <Layout
   bleed
-  title="Codelsior · Développeur freelance et automatisation IA en Alsace"
-  description="Automatisation et formation IA pour les TPE et PME d'Alsace, logiciel sur mesure, souveraineté numérique et renfort d'équipe. Basé à Mulhouse, dans le Haut-Rhin, et partout en France."
+  title="Codelsior · Automatisation IA pour TPE et PME d'Alsace"
+  description="Je viens dans vos locaux, je repère ce qui vous fait perdre du temps, et je l'automatise. Diagnostic à 450 € HT, chantiers à prix fixe. Mulhouse, Haut-Rhin, Alsace — et logiciel sur mesure partout en France."
   jsonLd={jsonLd}
 >
   <section class="overflow-hidden bg-hero">
@@ -100,18 +105,24 @@ const jsonLd = [
       <div>
         <p class="m-0">
           <span class="inline-block rounded-pill bg-white px-3.5 py-1.5 text-sm font-semibold tracking-[-0.019em] text-accent">
-            {site.availability} · {site.area}
+            TPE et PME d'Alsace · {site.availability}
           </span>
         </p>
         <h1 class="heading-gradient mt-5 max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-          Ce projet que vous repoussez depuis des années ? Avec l'IA, il devient réalisable.
+          {featuredService?.headline ?? "Je viens chez vous, je repère ce qui vous fait perdre du temps, et je l'automatise."}
         </h1>
         <p class="mt-5 max-w-xl text-lg leading-relaxed tracking-[-0.019em] text-ink">
-          Développeur senior augmenté par l'IA, je construis, automatise et héberge vos outils numériques, <strong class="font-semibold">{site.savingsClaim}</strong>.
+          Vos équipes perdent des heures à ressaisir des devis, relancer des factures et trier des mails. Je passe une demi-journée dans vos locaux, à Mulhouse ou ailleurs en Alsace, et je repars avec la liste de ce qui peut être automatisé — chiffrée, à prix fixe.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <BookingButton />
-          <a href="#services" class="btn btn-ghost">Voir mes services</a>
+          <BookingButton
+            event={featuredService?.calEvent}
+            text="Réserver le diagnostic"
+          />
+          <a
+            href="/services/logiciel-sur-mesure-automatisation-ia"
+            class="btn btn-ghost"
+          >J'ai plutôt un projet d'outil</a>
         </div>
       </div>
       <img
@@ -126,7 +137,7 @@ const jsonLd = [
     </div>
     <div class="site-wrap pb-14">
       <p class="mb-5 text-center text-sm font-medium text-ink-soft">
-        Ils m'ont fait confiance au fil de mon parcours
+        Entreprises où j'ai travaillé
       </p>
       <ul class="flex list-none flex-wrap items-center justify-center gap-x-8 gap-y-4 p-0">
         {
@@ -139,21 +150,6 @@ const jsonLd = [
         }
       </ul>
     </div>
-  </section>
-
-  <section class="site-wrap py-20 md:py-28">
-    <SectionTitle
-      title="Les projets qu'on n'osait pas lancer deviennent abordables."
-      description="Je développe aujourd'hui Bonjour Fun avec l'IA : une plateforme SaaS qui fait tourner 10 marketplaces en production. Cette méthode, je la mets au service de vos projets."
-    />
-    <ItemGrid items={aiPillars} />
-    <a
-      href="/services/logiciel-sur-mesure-automatisation-ia"
-      class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-accent no-underline hover:underline"
-    >
-      Voir la comparaison avec une agence
-      <span aria-hidden="true">→</span>
-    </a>
   </section>
 
   <PmeHighlight />
@@ -171,12 +167,31 @@ const jsonLd = [
     </ul>
   </section>
 
+  <section class="site-wrap py-20 md:py-28">
+    <SectionTitle
+      title="Quand c'est un outil, pas un process."
+      description="Back-office, portail client, remplacement d'un tableur : je développe aujourd'hui Bonjour Fun avec l'IA, une plateforme qui fait tourner 10 marketplaces. Cette méthode, je la mets au service de vos projets."
+    />
+    <ItemGrid items={aiPillars} />
+    <a
+      href="/services/logiciel-sur-mesure-automatisation-ia"
+      class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-accent no-underline hover:underline"
+    >
+      Voir le logiciel sur mesure
+      <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
   <section id="services" class="site-wrap scroll-mt-24 py-20 md:py-28">
     <SectionTitle
-      title="Comment je peux vous aider"
-      description="Au-delà de l'offre dédiée aux TPE et PME d'Alsace : le logiciel sur mesure, la souveraineté numérique et le renfort d'équipe. Chaque mission commence par un appel gratuit et une offre de démarrage à prix fixe."
+      title="Souveraineté et renfort d'équipe"
+      description="Migration open source, hébergement en France ou en Europe, ou un senior dans votre équipe. Même principe : un appel gratuit, puis une offre de démarrage à prix fixe."
     />
-    <ServicesGrid />
+    <div class="space-y-3">
+      {secondaryServices.map((service) => (
+        <ServiceCard service={service} compact />
+      ))}
+    </div>
   </section>
 
   <section class="bg-surface">
@@ -193,5 +208,9 @@ const jsonLd = [
     <Writings />
   </div>
 
-  <CtaBanner />
+  <CtaBanner
+    title={featuredService?.ctaTitle}
+    event={featuredService?.calEvent}
+    buttonText="Réserver le diagnostic"
+  />
 </Layout>

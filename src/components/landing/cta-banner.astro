@@ -6,12 +6,14 @@ interface Props {
 	title?: string;
 	text?: string;
 	event?: string;
+	buttonText?: string;
 }
 
 const {
 	title = "Parlons de votre projet.",
 	text = "30 minutes, gratuit et sans engagement. Vous repartez avec un avis franc et un ordre de prix.",
 	event = booking.defaultEvent,
+	buttonText,
 } = Astro.props;
 ---
 
@@ -22,7 +24,7 @@ const {
     </h2>
     <p class="mx-auto mt-5 mb-0 max-w-xl text-lg leading-relaxed text-white/90">{text}</p>
     <div class="mt-8 flex flex-col items-center gap-4">
-      <BookingButton event={event} variant="inverse" />
+      <BookingButton event={event} text={buttonText} variant="inverse" />
       <a href={`mailto:${site.email}`} class="text-sm font-medium text-white/80 underline underline-offset-4 hover:text-white">
         ou écrivez-moi : {site.email}
       </a>

@@ -1,7 +1,6 @@
 ---
 import menus from "../collections/menu.json";
 import { services, serviceUrl } from "../collections/services";
-import { seoGeoPromo } from "../config";
 import BookingButton from "./landing/booking-button.astro";
 import Logo from "./logo.astro";
 
@@ -58,14 +57,6 @@ const isCurrent = (url: string) => pathname === (url.replace(/\/$/, "") || "/");
                       {service.menuLabel}
                     </a>
                   ))}
-                  {seoGeoPromo.active && (
-                    <a
-                      href={seoGeoPromo.path}
-                      class="block rounded-[0.75rem] px-3 py-2 text-sm font-medium text-accent no-underline hover:bg-accent-soft"
-                    >
-                      {seoGeoPromo.menuLabel}
-                    </a>
-                  )}
                 </div>
               </div>
             </div>
@@ -124,16 +115,6 @@ const isCurrent = (url: string) => pathname === (url.replace(/\/$/, "") || "/");
           {service.menuLabel}
         </a>
       ))
-    }
-    {
-      seoGeoPromo.active && (
-        <a
-          href={seoGeoPromo.path}
-          class="rounded-[0.75rem] px-3 py-2 text-base font-medium text-accent no-underline hover:bg-accent-soft"
-        >
-          {seoGeoPromo.menuLabel}
-        </a>
-      )
     }
     <div class="mt-6">
       <BookingButton text="Prendre RDV" class="w-full" />

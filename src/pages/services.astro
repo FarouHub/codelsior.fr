@@ -2,35 +2,19 @@
 import CtaBanner from "../components/landing/cta-banner.astro";
 import ServicesGrid from "../components/landing/services-grid.astro";
 import PageHeading from "../components/page-heading.astro";
-import { seoGeoPromo } from "../config";
 import Layout from "../layouts/main.astro";
 ---
 
 <Layout
-  title="Services : logiciel sur mesure, automatisation IA, souveraineté, renfort - Codelsior"
-  description="Construire vos outils avec l'IA, automatiser vos processus, migrer vers l'open source et un hébergement européen, renforcer votre équipe ou votre infra : découvrez mes services, en Alsace et partout en France."
+  title="Services : automatisation TPE/PME, logiciel sur mesure, souveraineté, renfort - Codelsior"
+  description="Diagnostic et automatisation pour les TPE et PME d'Alsace, logiciel sur mesure, migration open source et renfort d'équipe. Chaque mission commence par un appel gratuit de 30 minutes."
 >
   <div class="relative z-20 space-y-24">
     <section class="site-wrap py-16">
       <PageHeading
         title="Mes services"
-        description="Quatre façons de travailler ensemble, de l'automatisation d'une PME alsacienne au renfort d'une équipe tech. Chacune commence par un appel découverte gratuit de 30 minutes."
+        description="Quatre façons de travailler ensemble, de l'automatisation d'une TPE alsacienne au renfort d'une équipe tech. Chacune commence par un appel découverte gratuit de 30 minutes."
       />
-      {
-        seoGeoPromo.active && (
-          <p class="mt-6 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-            Aussi disponible jusqu'au {seoGeoPromo.deadlineLabel} :{" "}
-            <a
-              href={seoGeoPromo.path}
-              class="font-semibold text-brand dark:text-accent hover:underline"
-            >
-              pack SEO + GEO à {seoGeoPromo.price} HT
-            </a>{" "}
-            (au lieu de {seoGeoPromo.fullPrice} HT) — audit, plan priorisé,
-            quick wins.
-          </p>
-        )
-      }
       <div class="mt-12">
         <ServicesGrid includeFeatured />
       </div>

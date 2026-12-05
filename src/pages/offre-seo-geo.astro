@@ -107,7 +107,7 @@ const jsonLd = [
 >
   <div class="relative z-20 space-y-24 md:space-y-32">
     <!-- 1. Hero -->
-    <section class="max-w-4xl mx-auto mt-12 px-7 md:mt-20 lg:px-0">
+    <section class="site-wrap mt-12 md:mt-20">
       <div class="flex flex-col items-start md:flex-row md:items-center md:gap-12">
         <div class="w-full md:w-3/5">
           <p
@@ -166,7 +166,7 @@ const jsonLd = [
     </section>
 
     <!-- 2. Pour qui -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle eyebrow="Pour qui" title="Sites déjà en ligne, décisions claires" />
       <p class="max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
         Sites de TPE/PME déjà en ligne, surtout locaux (Alsace et France), qui
@@ -176,7 +176,7 @@ const jsonLd = [
     </section>
 
     <!-- 3. SEO vs GEO -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle
         eyebrow="Clarifier"
         title="SEO et GEO, deux angles, un même socle"
@@ -207,7 +207,7 @@ const jsonLd = [
     </section>
 
     <!-- 4. Inclus -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle
         eyebrow="Inclus"
         title="Ce que vous obtenez"
@@ -217,7 +217,7 @@ const jsonLd = [
     </section>
 
     <!-- 5. Exclus -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle
         eyebrow="Hors pack"
         title="Ce qui n'est pas inclus"
@@ -241,7 +241,7 @@ const jsonLd = [
     </section>
 
     <!-- 6. Prix & conditions -->
-    <section id="prix" class="max-w-4xl mx-auto scroll-mt-24 px-7 lg:px-0">
+    <section id="prix" class="site-wrap scroll-mt-24">
       <div
         class="relative overflow-hidden border-2 rounded-3xl border-brand dark:border-accent"
       >
@@ -292,13 +292,13 @@ const jsonLd = [
     </section>
 
     <!-- 7. Comment ça se passe -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle eyebrow="Méthode" title="Comment ça se passe" />
       <ItemGrid items={process} numbered />
     </section>
 
     <!-- 8. Distinction vs offres IA -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle
         eyebrow="Autre entrée"
         title="Pas le Diagnostic IA ni la Formation IA"
@@ -324,7 +324,7 @@ const jsonLd = [
     </section>
 
     <!-- 9. FAQ -->
-    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+    <section class="site-wrap">
       <SectionTitle eyebrow="FAQ" title="Questions fréquentes" />
       <Faq items={faq} />
     </section>

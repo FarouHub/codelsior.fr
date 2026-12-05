@@ -6,11 +6,11 @@ const { frontmatter } = Astro.props;
 ---
 
 <Layout title={frontmatter.title} description={frontmatter.description}>
-  <article class="site-wrap max-w-3xl py-12 md:py-20">
-    <h1 class="heading-gradient font-display text-4xl leading-[1.1] font-bold tracking-[-0.04em] sm:text-5xl">
+  <article class="site-wrap py-12 md:py-20">
+    <h1 class="heading-gradient max-w-3xl font-display text-4xl leading-[1.1] font-bold tracking-[-0.04em] sm:text-5xl">
       {frontmatter.title}
     </h1>
-    <div class="prose prose-lg mt-10 max-w-none">
+    <div class="prose prose-lg mt-10 max-w-3xl">
       <slot />
     </div>
   </article>

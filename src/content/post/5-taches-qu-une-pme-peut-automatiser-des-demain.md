@@ -3,7 +3,7 @@ layout: ../../layouts/post.astro
 title: "5 tâches qu'une PME peut automatiser dès demain"
 description: "Relances de factures, devis à ressaisir, tri des mails, rapport du lundi, documents qui reviennent chaque mois : cinq tâches répétitives que l'on peut confier à une machine, avec le temps gagné et ce que ça coûte vraiment."
 dateFormatted: Nov 26th, 2026
-draft: true
+draft: false
 services: [pme-alsace, logiciel-sur-mesure-automatisation-ia]
 ---
 

@@ -1,7 +1,8 @@
 ---
 import { featuredService, serviceUrl } from "../../collections/services";
-import { seoGeoPromo } from "../../config";
 import BookingButton from "./booking-button.astro";
+
+const entryOffers = featuredService?.offers?.filter((offer) => !offer.optional);
 ---
 
 {
@@ -9,17 +10,17 @@ import BookingButton from "./booking-button.astro";
     <section class="bg-surface">
       <div class="site-wrap py-16 md:py-24">
         <p class="mb-4 inline-block rounded-pill bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent">
-          Pour les TPE et PME d'Alsace
+          Prix fixes, annoncés d'avance
         </p>
         <h2 class="heading-gradient max-w-3xl font-display text-3xl leading-[1.15] font-bold tracking-[-0.03em] sm:text-4xl">
-          {featuredService.headline}
+          D'abord un diagnostic, ensuite un chantier.
         </h2>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-          Vos équipes perdent des heures à ressaisir des devis, relancer des factures et trier des mails. Je passe une demi-journée dans vos locaux, à Mulhouse ou ailleurs en Alsace, et je repars avec la liste de ce qui peut être automatisé — chiffrée en heures gagnées.
+          Une demi-journée dans vos locaux pour chiffrer les heures perdues. Puis, si vous le décidez, un process automatisé en 2 à 4 jours. La formation IA existe aussi, en option.
         </p>
-        {featuredService.offers && (
-          <dl class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {featuredService.offers.map((offer) => (
+        {entryOffers && (
+          <dl class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:max-w-xl">
+            {entryOffers.map((offer) => (
               <div class="border-l-2 border-accent pl-4">
                 <dt class="text-2xl font-bold tracking-[-0.03em] text-ink">
                   {offer.price}
@@ -32,18 +33,9 @@ import BookingButton from "./booking-button.astro";
             ))}
           </dl>
         )}
-        {seoGeoPromo.active && (
-          <p class="mt-5 text-sm text-ink-muted">
-            Aussi :{" "}
-            <a href={seoGeoPromo.path} class="font-semibold text-accent hover:underline">
-              pack SEO + GEO à {seoGeoPromo.price} HT
-            </a>{" "}
-            jusqu'au {seoGeoPromo.deadlineLabel}.
-          </p>
-        )}
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a href={serviceUrl(featuredService)} class="btn btn-accent">
-            Découvrir l'offre PME
+            Découvrir l'offre TPE/PME
           </a>
           <BookingButton
             event={featuredService.calEvent}

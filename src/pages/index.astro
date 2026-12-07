@@ -1,16 +1,19 @@
 ---
 import experiences from "../collections/experiences.json";
-import { services, serviceUrl } from "../collections/services";
+import {
+	featuredService,
+	secondaryServices,
+	services,
+	serviceUrl,
+} from "../collections/services";
 import Projects from "../components/home/projects.astro";
-import Separator from "../components/home/separator.astro";
 import Writings from "../components/home/writings.astro";
 import BookingButton from "../components/landing/booking-button.astro";
 import CtaBanner from "../components/landing/cta-banner.astro";
-import ServicesGrid from "../components/landing/services-grid.astro";
 import ItemGrid from "../components/landing/item-grid.astro";
 import PmeHighlight from "../components/landing/pme-highlight.astro";
 import SectionTitle from "../components/landing/section-title.astro";
-import Testimonials from "../components/landing/testimonials.astro";
+import ServiceCard from "../components/landing/service-card.astro";
 import { site } from "../config";
 import Layout from "../layouts/main.astro";
 
@@ -21,11 +24,8 @@ const stats = [
 	{ value: "FR · UE", label: "hébergement en France ou en Europe" },
 ];
 
-// Une seule entrée par entreprise (PSA apparaît deux fois dans le parcours).
 const companies = [
-	...new Map(
-		experiences.map((experience) => [experience.logo, experience]),
-	).values(),
+	...new Map(experiences.map((experience) => [experience.logo, experience])).values(),
 ].map((experience) => ({
 	name: experience.company.split(" · ")[0],
 	logo: experience.logo,
@@ -53,7 +53,7 @@ const steps = [
 	},
 	{
 		title: "Une offre de démarrage à prix fixe",
-		text: "Prototype, audit ou diagnostic : un premier livrable concret, sans engagement sur la suite.",
+		text: "Diagnostic, chantier ou prototype : un premier livrable concret, sans engagement sur la suite.",
 	},
 	{
 		title: "Réalisation et suivi",
@@ -95,164 +95,122 @@ const jsonLd = [
 ---
 
 <Layout
-  title="Codelsior · Développeur freelance et automatisation IA en Alsace"
-  description="Automatisation et formation IA pour les TPE et PME d'Alsace, logiciel sur mesure, souveraineté numérique et renfort d'équipe. Basé à Mulhouse, dans le Haut-Rhin, et partout en France."
+  bleed
+  title="Codelsior · Automatisation IA pour TPE et PME d'Alsace"
+  description="Je viens dans vos locaux, je repère ce qui vous fait perdre du temps, et je l'automatise. Diagnostic à 450 € HT, chantiers à prix fixe. Mulhouse, Haut-Rhin, Alsace — et logiciel sur mesure partout en France."
   jsonLd={jsonLd}
 >
-  <div
-    class="relative z-20 w-full max-w-4xl mx-auto mt-12 px-7 md:mt-20 lg:mt-24 xl:px-0"
-  >
-    <div class="flex flex-col items-center md:flex-row">
-      <div class="relative w-full md:w-3/5">
-        <p
-          class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-medium border rounded-full text-neutral-600 border-neutral-200 bg-white dark:bg-neutral-950 dark:text-neutral-300 dark:border-neutral-800"
-        >
-          <span class="relative flex w-2 h-2">
-            <span
-              class="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping bg-accent"
-            ></span>
-            <span
-              class="relative inline-flex w-2 h-2 rounded-full bg-accent-dark"
-            ></span>
+  <section class="overflow-hidden bg-hero">
+    <div class="site-wrap grid items-center gap-12 pt-28 pb-16 md:pt-36 md:pb-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 lg:pt-40 lg:pb-24">
+      <div>
+        <p class="m-0">
+          <span class="inline-block rounded-pill bg-white px-3.5 py-1.5 text-sm font-semibold tracking-[-0.019em] text-accent">
+            TPE et PME d'Alsace · {site.availability}
           </span>
-          {site.availability} · {site.area}
         </p>
-        <h1
-          class="mb-6 text-4xl font-bold leading-tight tracking-tight lg:text-5xl dark:text-white"
-        >
-          Ce projet que vous repoussez depuis des années ?
-          <span
-            class="text-transparent bg-linear-to-r from-accent-dark to-brand bg-clip-text dark:from-accent dark:to-sky-300"
-            >Avec l'IA, il devient réalisable.</span
-          >
+        <h1 class="heading-gradient mt-5 max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+          {featuredService?.headline ?? "Je viens chez vous, je repère ce qui vous fait perdre du temps, et je l'automatise."}
         </h1>
-        <p
-          class="mb-8 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400"
-        >
-          Développeur senior augmenté par l'IA, je construis, automatise et
-          héberge vos outils numériques, <strong
-            class="font-semibold text-neutral-900 dark:text-white"
-            >{site.savingsClaim}</strong
-          >.
+        <p class="mt-5 max-w-xl text-lg leading-relaxed tracking-[-0.019em] text-ink">
+          Vos équipes perdent des heures à ressaisir des devis, relancer des factures et trier des mails. Je passe une demi-journée dans vos locaux, à Mulhouse ou ailleurs en Alsace, et je repars avec la liste de ce qui peut être automatisé — chiffrée, à prix fixe.
         </p>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <BookingButton />
-          <a
-            href="#services"
-            class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold duration-300 ease-out border rounded-full border-neutral-300 text-neutral-900 hover:border-neutral-900 dark:border-neutral-700 dark:text-white dark:hover:border-white"
-          >
-            Voir mes services
-          </a>
-        </div>
-      </div>
-      <div
-        class="relative justify-end hidden w-full mt-10 md:flex md:pl-10 md:w-2/5 md:mt-0"
-      >
-        <div class="relative z-50 w-full">
-          <div
-            class="absolute top-0 z-40 w-16 h-16 -translate-x-6 -translate-y-1/2 rounded-full"
-          >
-            <span
-              class="relative z-20 flex items-center justify-center w-full h-full text-2xl border-8 border-white rounded-full dark:border-neutral-950 bg-neutral-100 dark:bg-neutral-900"
-            >
-              <span
-                class="flex items-center justify-center w-full h-full bg-white border border-dashed rounded-full dark:bg-neutral-950 border-neutral-300 dark:border-neutral-700"
-                >👋</span
-              >
-            </span>
-          </div>
-          <img
-            src="/assets/images/nicolas-codelsior.jpg"
-            alt={site.owner}
-            loading="eager"
-            decoding="auto"
-            class="relative z-30 w-full mx-auto md:max-w-md rounded-2xl"
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <BookingButton
+            event={featuredService?.calEvent}
+            text="Réserver le diagnostic"
           />
+          <a
+            href="/services/logiciel-sur-mesure-automatisation-ia"
+            class="btn btn-ghost"
+          >J'ai plutôt un projet d'outil</a>
         </div>
       </div>
+      <img
+        src="/assets/images/nicolas-codelsior.jpg"
+        alt={site.owner}
+        width="640"
+        height="800"
+        loading="eager"
+        decoding="async"
+        class="mx-auto w-full max-w-sm rounded-panel object-cover lg:max-w-none"
+      />
     </div>
-
-    <dl class="grid grid-cols-2 gap-6 mt-16 md:grid-cols-4">
-      {
-        stats.map((stat) => (
-          <div class="pl-4 border-l-2 border-accent">
-            <dt class="text-2xl font-bold text-neutral-900 dark:text-white">
-              {stat.value}
-            </dt>
-            <dd class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-              {stat.label}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
-
-    <div class="mt-14">
-      <p
-        class="mb-4 text-xs font-semibold tracking-widest text-center uppercase text-neutral-400"
-      >
-        Ils m'ont fait confiance au fil de mon parcours
+    <div class="site-wrap pb-14">
+      <p class="mb-5 text-center text-sm font-medium text-ink-soft">
+        Entreprises où j'ai travaillé
       </p>
-      <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <ul class="flex list-none flex-wrap items-center justify-center gap-x-8 gap-y-4 p-0">
         {
           companies.map((company) => (
-            <li class="flex items-center gap-2 text-sm font-medium duration-300 text-neutral-500 grayscale hover:grayscale-0 dark:text-neutral-400">
-              <img
-                src={company.logo}
-                alt=""
-                class="w-8 h-8 rounded-full"
-                loading="lazy"
-              />
+            <li class="flex items-center gap-2 text-sm font-medium text-ink-soft">
+              <img src={company.logo} alt="" class="size-8 rounded-full" loading="lazy" />
               {company.name}
             </li>
           ))
         }
       </ul>
     </div>
-  </div>
+  </section>
 
   <PmeHighlight />
 
-  <Separator text="Mes services" />
-  <section id="services" class="relative z-20 max-w-4xl mx-auto scroll-mt-24 px-7 lg:px-0">
-    <SectionTitle
-      title="Comment je peux vous aider"
-      description="Au-delà de l'offre dédiée aux TPE et PME d'Alsace : le logiciel sur mesure, la souveraineté numérique et le renfort d'équipe. Chaque mission commence par un appel gratuit et une offre de démarrage à prix fixe."
-    />
-    <ServicesGrid />
+  <section class="bg-accent text-accent-ink" aria-label="En quelques chiffres">
+    <ul class="site-wrap grid list-none grid-cols-2 gap-10 py-16 md:grid-cols-4 md:py-24">
+      {
+        stats.map((stat) => (
+          <li>
+            <p class="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl">{stat.value}</p>
+            <p class="mt-2 text-base leading-relaxed text-white/90">{stat.label}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <Separator text="Pourquoi l'IA change tout" />
-  <section class="relative z-20 max-w-4xl mx-auto px-7 lg:px-0">
+  <section class="site-wrap py-20 md:py-28">
     <SectionTitle
-      title="Les projets qu'on n'osait pas lancer deviennent abordables."
-      description="Je développe aujourd'hui Bonjour Fun avec l'IA : une plateforme SaaS qui fait tourner 10 marketplaces en production. Cette méthode, je la mets au service de vos projets."
+      title="Quand c'est un outil, pas un process."
+      description="Back-office, portail client, remplacement d'un tableur : je développe aujourd'hui Bonjour Fun avec l'IA, une plateforme qui fait tourner 10 marketplaces. Cette méthode, je la mets au service de vos projets."
     />
     <ItemGrid items={aiPillars} />
     <a
       href="/services/logiciel-sur-mesure-automatisation-ia"
-      class="inline-block mt-6 text-sm font-semibold text-brand dark:text-accent hover:underline"
+      class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-accent no-underline hover:underline"
     >
-      Voir la comparaison avec une agence →
+      Voir le logiciel sur mesure
+      <span aria-hidden="true">→</span>
     </a>
   </section>
 
-  <Separator text="Méthode" />
-  <section class="relative z-20 max-w-4xl mx-auto px-7 lg:px-0">
-    <SectionTitle title="Simple, transparent, sans engagement" />
-    <ItemGrid items={steps} numbered />
+  <section id="services" class="site-wrap scroll-mt-24 py-20 md:py-28">
+    <SectionTitle
+      title="Souveraineté et renfort d'équipe"
+      description="Migration open source, hébergement en France ou en Europe, ou un senior dans votre équipe. Même principe : un appel gratuit, puis une offre de démarrage à prix fixe."
+    />
+    <div class="space-y-3">
+      {secondaryServices.map((service) => (
+        <ServiceCard service={service} compact />
+      ))}
+    </div>
   </section>
 
-  <div class="relative z-20 mt-24">
-    <Testimonials />
+  <section class="bg-surface">
+    <div class="site-wrap py-20 md:py-28">
+      <SectionTitle title="Simple, transparent, sans engagement" />
+      <ItemGrid items={steps} numbered />
+    </div>
+  </section>
+
+  <div class="site-wrap py-20 md:py-28">
+    <Projects />
+  </div>
+  <div class="site-wrap pb-20 md:pb-28">
+    <Writings />
   </div>
 
-  <Separator text="Mes réalisations" />
-  <Projects />
-  <Separator text="Mes derniers articles" />
-  <Writings />
-
-  <div class="relative z-20 mt-24">
-    <CtaBanner />
-  </div>
+  <CtaBanner
+    title={featuredService?.ctaTitle}
+    event={featuredService?.calEvent}
+    buttonText="Réserver le diagnostic"
+  />
 </Layout>

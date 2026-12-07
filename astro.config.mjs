@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { serviceRedirects } from "./src/collections/services";
+import { seoGeoPromo } from "./src/config";
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,7 +16,10 @@ export default defineConfig({
 	// statique, Astro génère une page de redirection meta-refresh : c'est le
 	// filet pour `astro dev` et `astro preview`. En production, nginx répond
 	// avant, en vrai 301 (voir nginx.prod.conf).
-	redirects: serviceRedirects,
+	redirects: {
+		...serviceRedirects,
+		[seoGeoPromo.aliasPath]: seoGeoPromo.path,
+	},
 	vite: {
 		plugins: [tailwindcss()],
 	},

@@ -1,11 +1,13 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import { services, serviceUrl } from "../collections/services";
+import { seoGeoPromo } from "../config";
 
 const staticPages = [
 	"/",
 	"/services",
 	...services.map(serviceUrl),
+	...(seoGeoPromo.active ? [seoGeoPromo.path] : []),
 	"/blog",
 	"/projets",
 	"/a-propos",

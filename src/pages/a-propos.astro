@@ -5,17 +5,53 @@ import CtaBanner from "../components/landing/cta-banner.astro";
 import PageHeading from "../components/page-heading.astro";
 import { site } from "../config";
 import Layout from "../layouts/main.astro";
+
+const skills = [
+	{
+		label: "IA et développement agentique",
+		text: "Claude Code, workflows agentiques et sous-agents ; API Claude, MCP, RAG. Au quotidien pour les spécifications, le code, les tests, la revue de code et le refactoring.",
+	},
+	{ label: "Front-end", text: "TypeScript, JavaScript, React, Next.js, Vite." },
+	{
+		label: "Back-end",
+		text: "Node.js, API REST, Prisma, PHP Symfony, Java Spring.",
+	},
+	{
+		label: "Paiement",
+		text: "Stripe Connect, flux financiers, réconciliation.",
+	},
+	{ label: "Données", text: "PostgreSQL, MySQL, Oracle, MongoDB." },
+	{
+		label: "Qualité et DevOps",
+		text: "Jest, tests automatisés, Git, CI/CD GitHub Actions, Docker, Linux.",
+	},
+];
+
+const background = [
+	{
+		label: "Formation",
+		text: "Diplôme d'ingénieur ESIGETEL (2010), spécialité systèmes d'information répartis, après des classes préparatoires MPSI – PSI.",
+	},
+	{
+		label: "Langues",
+		text: "Français langue maternelle, anglais professionnel, notions d'allemand après deux ans dans une entreprise allemande.",
+	},
+	{
+		label: "En dehors du code",
+		text: "Aviron, triathlon, course à pied, vélo et Hyrox. Et un œil curieux sur l'écosystème start-up et la blockchain.",
+	},
+];
 ---
 
 <Layout
   title="À propos de Nicolas Sittler - Codelsior"
-  description="Développeur senior depuis 15 ans, CTO et co-fondateur de Bonjour Fun, installé à Mulhouse en Alsace : mon parcours, de l'ERP de PSA aux marketplaces SaaS développées avec l'IA."
+  description="Product engineer full stack senior, seize ans d'expérience, CTO et cofondateur de Bonjour Fun, installé près de Mulhouse en Alsace : mon parcours, de l'ERP de PSA à une plateforme SaaS développée avec des agents IA."
 >
   <section class="site-wrap py-16">
     <PageHeading
       center
       title="À propos"
-      description="Hello 👋 Je suis Nicolas, CTO et co-fondateur de Bonjour Fun, développeur senior avec plus de 15 ans d'expérience en développement logiciel et en gestion de projets SI. Installé à Mulhouse, dans le Haut-Rhin, je mets aujourd'hui cette expérience et le développement assisté par l'IA au service de vos projets."
+      description="Hello 👋 Je suis Nicolas, product engineer full stack senior. Seize ans d'expérience, dont trois comme CTO et cofondateur d'une plateforme SaaS de réservation et de paiement. Je mène des produits de la conception à la mise en production, au contact direct des clients, avec les agents IA comme outil de travail quotidien. Installé près de Mulhouse, dans le Haut-Rhin."
     />
 
     <img
@@ -29,8 +65,25 @@ import Layout from "../layouts/main.astro";
     <div class="mx-auto max-w-3xl">
       <h2 class="mb-2 text-2xl font-bold dark:text-neutral-200">Mes technos</h2>
       <p class="text-base leading-relaxed text-ink-muted lg:text-lg">
-        Symfony, PHP, Java, Docker, DevOps — du back-end métier au déploiement, en passant par l'e-commerce et les architectures SaaS.
+        TypeScript, React et Node.js aujourd'hui, PHP Symfony et Java derrière :
+        du back-end métier au paiement et au déploiement, avec l'IA agentique
+        comme accélérateur.
       </p>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          skills.map((skill, index) => (
+            <div
+              class:list={[
+                "rounded-card bg-surface p-5",
+                index === 0 && "sm:col-span-2",
+              ]}
+            >
+              <dt class="text-sm font-semibold text-ink">{skill.label}</dt>
+              <dd class="mt-1 text-sm leading-relaxed text-ink-muted">{skill.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
 
       <h2 class="mt-10 mb-2 text-2xl font-bold lg:mt-14 dark:text-neutral-200">
         Expériences
@@ -45,6 +98,7 @@ import Layout from "../layouts/main.astro";
                   role={experience.role}
                   company={experience.company}
                   description={experience.description}
+                  highlights={experience.highlights}
                   logo={experience.logo}
                 />
               </div>
@@ -54,6 +108,20 @@ import Layout from "../layouts/main.astro";
       </div>
 
       <h2 class="mt-6 mb-2 text-2xl font-bold lg:mt-10 dark:text-neutral-200">
+        Formation et le reste
+      </h2>
+      <dl class="mt-4 space-y-4">
+        {
+          background.map((item) => (
+            <div>
+              <dt class="text-sm font-semibold text-ink">{item.label}</dt>
+              <dd class="mt-1 text-base leading-relaxed text-ink-muted">{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h2 class="mt-10 mb-2 text-2xl font-bold lg:mt-14 dark:text-neutral-200">
         Travaillons ensemble
       </h2>
       <p class="text-base leading-relaxed text-ink-muted lg:text-lg">

@@ -262,8 +262,8 @@ const jsonLd = [
         <section id="offre" class="site-wrap scroll-mt-24">
           <SectionTitle
             eyebrow="Prix fixes"
-            title="D'abord le diagnostic, ensuite un chantier"
-            description="Pas de régie, pas de devis à tiroirs : vous savez ce que vous payez avant de commencer. La formation IA est proposée en option."
+            title={service.offersTitle ?? "Les offres de démarrage"}
+            description={service.offersDescription}
           />
           <OfferGrid offers={service.offers} event={service.calEvent} />
         </section>

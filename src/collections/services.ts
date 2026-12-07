@@ -1,9 +1,12 @@
-// Les services du site. Chaque service génère sa landing page
-// /services/<slug> et alimente la home, le menu, le footer et le sitemap.
+// Les quatre piliers de l'offre. Chaque service génère sa landing page
+// /services/<slug> et alimente la home, le menu, le footer et le sitemap,
+// dans l'ordre de ce tableau.
 //
 // `aliases` liste les anciens slugs d'un service (fusions successives) :
 // ils servent à la fois aux redirections (astro.config.mjs et nginx) et au
 // rattachement des projets et des articles déjà taggés avec l'ancien slug.
+
+import { seoGeoPromo } from "../config";
 
 export interface Item {
 	title: string;
@@ -32,14 +35,13 @@ export interface ComparisonRow {
 export interface Service {
 	slug: string;
 	aliases?: string[];
-	// Service de second plan : présenté en carte compacte sous la grille
-	// principale, et en fin de liste dans le menu et le footer.
-	secondary?: boolean;
-	// Service mis en avant : bloc dédié sur la home (`pme-highlight.astro`)
-	// et carte pleine largeur en tête de la page /services.
-	featured?: boolean;
 	menuLabel: string;
+	// Phrase courte sous le titre, sur les cartes de la home et de /services.
 	cardText: string;
+	// Trois points concrets affichés sur la carte du pilier.
+	highlights: string[];
+	// Point d'entrée affiché en bas de la carte (ex. « Dès 450 € HT »).
+	entry: string;
 	icon: string;
 	seoTitle: string;
 	metaDescription: string;
@@ -49,15 +51,16 @@ export interface Service {
 	pains: Item[];
 	deliverables: Item[];
 	process: Item[];
-	// Paragraphes libres insérés après les livrables (ex. « pourquoi sur
-	// site », « sortir des licences propriétaires »).
+	// Paragraphes libres insérés après les livrables.
 	prose?: Item[];
 	// Cas type, clairement présenté comme un schéma récurrent, pas un client nommé.
 	typicalCase?: Item;
 	// Une offre de démarrage unique, ou plusieurs offres à prix fixe
-	// présentées en grille (`offer-grid.astro`).
+	// présentées en grille (`offer-grid.astro`) sous `offersTitle`.
 	offer?: Offer;
 	offers?: Offer[];
+	offersTitle?: string;
+	offersDescription?: string;
 	availability?: string[];
 	comparison?: { rows: ComparisonRow[]; method: string };
 	showMaintenance?: boolean;
@@ -76,8 +79,6 @@ const icons = {
 	bolt: "m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z",
 	shield:
 		"M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z",
-	users:
-		"M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z",
 	server:
 		"M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z",
 };
@@ -89,21 +90,170 @@ const discoveryCall: Item = {
 
 export const services: Service[] = [
 	{
-		slug: "pme-alsace",
-		featured: true,
-		menuLabel: "Offre TPE/PME",
+		slug: "controle-technique-site",
+		menuLabel: "Contrôle technique de votre site",
 		cardText:
-			"Je viens dans vos locaux une demi-journée, je repère ce qui vous fait perdre du temps, et je l'automatise. Prix fixes, annoncés d'avance.",
-		icon: icons.bolt,
+			"Comme pour une voiture : je vérifie que votre site est trouvé, sûr et à jour, et je corrige ce qui doit l'être.",
+		highlights: [
+			"SEO : être trouvé dans Google",
+			"GEO : être cité correctement par les IA",
+			"Sécurité et montées de version",
+		],
+		entry: seoGeoPromo.active
+			? `Pack SEO + GEO dès ${seoGeoPromo.price} HT`
+			: `Pack SEO + GEO à ${seoGeoPromo.fullPrice} HT`,
+		icon: icons.shield,
 		seoTitle:
-			"Automatisation et formation IA pour les TPE et PME d'Alsace | Codelsior",
+			"Contrôle technique de site : SEO, GEO, sécurité et montées de version | Codelsior",
 		metaDescription:
-			"Diagnostic IA sur site à 450 € HT, formation d'une journée à 900 € HT, chantier d'automatisation de 1 500 à 3 000 € HT. Je me déplace à Mulhouse, dans le Haut-Rhin et partout en Alsace pour automatiser ce qui vous fait perdre du temps.",
-		headline:
-			"Je viens chez vous, je repère ce qui vous fait perdre du temps, et je l'automatise.",
+			"Votre site est-il trouvé par Google, cité par les IA, sécurisé et à jour ? Audit SEO et GEO avec quick wins, audit sécurité et versions, montées de version à prix fixe. Freelance en Alsace, partout en France.",
+		headline: "Votre site est en ligne. Est-il trouvé, sûr et à jour ?",
 		subheadline:
-			"Vos équipes passent des heures sur des tâches que personne n'aime faire : ressaisir des devis, relancer des factures impayées, trier des mails, recopier les mêmes informations d'un logiciel à l'autre. Je me déplace à Mulhouse, dans le Haut-Rhin et partout en Alsace, une demi-journée, et je vous dis exactement quoi automatiser en premier — avec un prix fixe, annoncé d'avance.",
-		audience: "Dirigeants de TPE et de PME d'Alsace, de 3 à 50 salariés",
+			"Un site vieillit sans prévenir : il recule dans Google, les assistants IA le citent mal ou pas du tout, le CMS n'est plus mis à jour, un certificat expire. Je passe votre site au contrôle technique, je vous dis ce qui cloche par ordre de priorité, et je corrige.",
+		audience:
+			"Tout site déjà en ligne : site vitrine, boutique, application métier",
+		pains: [
+			{
+				title: "Personne ne vous trouve",
+				text: "Vos concurrents sortent avant vous sur Google, et vous ne savez pas pourquoi.",
+			},
+			{
+				title: "Les IA ne parlent pas de vous",
+				text: "ChatGPT, Perplexity ou Gemini répondent à vos clients… en citant quelqu'un d'autre, ou des informations fausses.",
+			},
+			{
+				title: "Un CMS que plus personne ne met à jour",
+				text: "WordPress, PHP, Symfony, Magento : la version tourne encore, mais elle n'a plus de correctifs de sécurité.",
+			},
+			{
+				title: "La peur du jour où ça casse",
+				text: "Sauvegardes jamais testées, certificats qui expirent, serveur exposé : tant que rien n'arrive, personne ne regarde.",
+			},
+		],
+		deliverables: [
+			{
+				title: "Audit SEO",
+				text: "Technique, contenu, présence locale : ce qui empêche Google de bien comprendre et classer votre site.",
+			},
+			{
+				title: "Audit GEO",
+				text: "Structure, preuves, FAQ, entités claires (qui, quoi, où) : ce qu'il faut pour être cité correctement par les assistants IA.",
+			},
+			{
+				title: "Quick wins appliqués",
+				text: "Je ne m'arrête pas au rapport : les corrections les plus rentables sont faites pendant l'audit.",
+			},
+			{
+				title: "Audit sécurité",
+				text: "SSH, pare-feu, certificats TLS, exposition des services, sauvegardes : les failles fermées une par une.",
+			},
+			{
+				title: "Versions et dépendances",
+				text: "PHP, framework, CMS, extensions : ce qui est en fin de support, ce qui est vulnérable, et dans quel ordre le mettre à jour.",
+			},
+			{
+				title: "Montées de version",
+				text: "Symfony, Magento, Sylius, WordPress, PHP : la mise à jour menée de bout en bout, testée, sans coupure.",
+			},
+		],
+		process: [
+			discoveryCall,
+			{
+				title: "Le contrôle",
+				text: "Visibilité (SEO et GEO), sécurité et versions : selon votre besoin, une partie ou l'ensemble. 1 à 3 jours de travail.",
+			},
+			{
+				title: "Un rapport priorisé",
+				text: "Ce qui est critique, ce qui peut attendre, avec l'effort et l'impact de chaque action. Restitution en visio.",
+			},
+			{
+				title: "Les corrections, à prix fixe",
+				text: "Quick wins déjà faits ; pour le reste (montée de version, refonte de pages), un prix fixe annoncé avant de commencer.",
+			},
+		],
+		offers: [
+			{
+				name: "Pack SEO + GEO",
+				duration: "2 à 3 jours",
+				price: seoGeoPromo.active ? seoGeoPromo.price : seoGeoPromo.fullPrice,
+				priceDetail: seoGeoPromo.active
+					? `au lieu de ${seoGeoPromo.fullPrice} HT, pour toute signature avant le ${seoGeoPromo.deadlineLabel}`
+					: undefined,
+				includes: [
+					"Audit technique, contenu, local et GEO",
+					"Plan priorisé (5 à 8 actions, impact × effort)",
+					"3 à 5 quick wins mis en œuvre",
+					"Restitution écrite et point visio",
+				],
+				note: seoGeoPromo.active
+					? "Détails de l'offre de fin d'année sur la page dédiée."
+					: undefined,
+			},
+			{
+				name: "Audit sécurité et versions",
+				duration: "1 jour",
+				price: "1 190 €",
+				priceDetail:
+					"pour 1 serveur ou 1 site · +450 € HT par serveur supplémentaire",
+				includes: [
+					"Revue SSH, pare-feu, mises à jour et certificats TLS",
+					"Versions de PHP, du framework, du CMS et des dépendances",
+					"Vérification des sauvegardes et de l'exposition aux CVE",
+					"Rapport priorisé et restitution d'une heure",
+				],
+				note: "Les montées de version qui en découlent sont chiffrées à prix fixe dans le rapport.",
+			},
+		],
+		offersTitle: "Deux contrôles, à prix fixe",
+		offersDescription:
+			"La visibilité d'un côté, la sécurité et les versions de l'autre. Prenez l'un, l'autre ou les deux.",
+		why: [
+			"15 ans de développement web et e-commerce : je connais les sites de l'intérieur, pas seulement leurs scores.",
+			"Montées de version déjà menées : Magento (Lightweight), Shopware vers Sylius (Tune).",
+			"J'opère au quotidien l'infrastructure de Bonjour Fun : 10 marketplaces, domaines personnalisés, SSL automatisé.",
+			"Je corrige moi-même : pas de rapport de 80 pages qui finit dans un tiroir.",
+		],
+		faq: [
+			{
+				q: "SEO, GEO : quelle différence ?",
+				a: "Le SEO, c'est être trouvé dans Google. Le GEO, c'est être cité correctement par les assistants IA (ChatGPT, Perplexity, Gemini). Les deux reposent sur le même socle : un site clair, structuré et crédible.",
+			},
+			{
+				q: "Faut-il me donner des accès techniques ?",
+				a: "Idéalement un accès au CMS et à Google Search Console pour le SEO, un accès SSH en lecture pour la sécurité. Sans accès, je fais un audit de surface et des recommandations actionnables.",
+			},
+			{
+				q: "Mon site a été fait par une agence, c'est un problème ?",
+				a: "Non. Je vous dis ce qui ne va pas ; vous pouvez me confier les corrections ou les transmettre à votre agence.",
+			},
+			{
+				q: "Proposez-vous un suivi dans la durée ?",
+				a: "Pas d'abonnement imposé. Un contrôle par an suffit souvent ; pour les applications que j'héberge, la maintenance est incluse dans le forfait.",
+			},
+		],
+		calEvent: "decouverte",
+		ctaTitle: "Passez votre site au contrôle technique.",
+	},
+	{
+		slug: "automatisation-ia",
+		aliases: ["pme-alsace"],
+		menuLabel: "Automatisation IA",
+		cardText:
+			"Je repère ce qui fait perdre du temps à vos équipes, et je l'automatise. D'abord un diagnostic, ensuite un chantier.",
+		highlights: [
+			"Diagnostic sur site ou à distance",
+			"Devis, relances, mails, ressaisies",
+			"Un process automatisé en 2 à 4 jours",
+		],
+		entry: "Diagnostic à 450 € HT",
+		icon: icons.bolt,
+		seoTitle: "Automatisation IA des tâches répétitives | Codelsior",
+		metaDescription:
+			"Diagnostic IA à 450 € HT, chantier d'automatisation de 1 500 à 3 000 € HT, formation d'une journée à 900 € HT. Je repère ce qui fait perdre du temps à vos équipes et je l'automatise. Sur site en Alsace, à distance partout en France.",
+		headline: "Je repère ce qui vous fait perdre du temps, et je l'automatise.",
+		subheadline:
+			"Vos équipes passent des heures sur des tâches que personne n'aime faire : ressaisir des devis, relancer des factures impayées, trier des mails, recopier les mêmes informations d'un logiciel à l'autre. Je viens dans vos locaux en Alsace, ou j'échange à distance, et je vous dis exactement quoi automatiser en premier, avec un prix fixe annoncé d'avance.",
+		audience: "Dirigeants, responsables d'équipe et des opérations",
 		pains: [
 			{
 				title: "Tout le monde est débordé",
@@ -118,8 +268,8 @@ export const services: Service[] = [
 				text: "Vous avez déjà reçu une proposition à 20 000 € pour un projet que personne ne vous a vraiment expliqué.",
 			},
 			{
-				title: "Les logiciels coûtent de plus en plus cher",
-				text: "Chaque année les abonnements augmentent, et vous payez des fonctions que personne n'utilise.",
+				title: "Des outils qui ne se parlent pas",
+				text: "Exports, ressaisies, erreurs de copier-coller : chaque logiciel est une île.",
 			},
 		],
 		deliverables: [
@@ -139,6 +289,14 @@ export const services: Service[] = [
 				title: "Les ressaisies entre logiciels",
 				text: "Devis, comptabilité, boutique en ligne, tableur : les informations circulent seules, sans export ni copier-coller.",
 			},
+			{
+				title: "Le traitement des documents",
+				text: "Factures, bons de commande, contrats : extraction automatique et intégration dans vos outils.",
+			},
+			{
+				title: "Un assistant interne",
+				text: "Il répond à partir de vos procédures et de vos données, avec des modèles européens ou open source si elles sont sensibles.",
+			},
 		],
 		process: [
 			{
@@ -146,8 +304,8 @@ export const services: Service[] = [
 				text: "Vous me racontez votre quotidien. Si je ne peux rien vous apporter, je vous le dis tout de suite.",
 			},
 			{
-				title: "Une demi-journée dans vos locaux",
-				text: "Je regarde travailler vos équipes, je note ce qui se répète et je compte les heures que ça coûte.",
+				title: "Une demi-journée de diagnostic",
+				text: "Dans vos locaux ou à distance, je regarde travailler vos équipes, je note ce qui se répète et je compte les heures que ça coûte.",
 			},
 			{
 				title: "Une liste de priorités chiffrée",
@@ -160,25 +318,25 @@ export const services: Service[] = [
 		],
 		prose: [
 			{
-				title: "Pourquoi je viens sur site",
-				text: "Une visio ne montre pas votre réalité. Dans vos locaux, je vois les vrais gestes : le classeur à côté de l'écran, le tableur que l'on garde « parce que le logiciel ne sait pas le faire », les trois outils ouverts en même temps, la personne qui recopie à la main ce qu'une autre a déjà saisi. En une demi-journée sur place, je repère des choses que personne ne m'aurait décrites au téléphone — tout simplement parce qu'elles sont devenues normales. Et vos équipes me parlent plus librement devant leur écran que dans une réunion.",
+				title: "Pourquoi je préfère venir sur place",
+				text: "Une visio ne montre pas votre réalité. Dans vos locaux, je vois les vrais gestes : le classeur à côté de l'écran, le tableur que l'on garde « parce que le logiciel ne sait pas le faire », la personne qui recopie à la main ce qu'une autre a déjà saisi. Je repère des choses que personne ne m'aurait décrites au téléphone, tout simplement parce qu'elles sont devenues normales. En Alsace je me déplace ; ailleurs, le diagnostic se fait à distance, par partage d'écran.",
 			},
 			{
-				title: "Payer moins de licences, avec de l'open source",
-				text: "Beaucoup de TPE et de PME paient chaque mois des abonnements pour des logiciels qu'elles utilisent à 20 %. Quand c'est pertinent, je vous montre l'équivalent open source : gestion, boutique en ligne, partage de fichiers, messagerie d'équipe. Les logiciels sont sans licence, il reste à les héberger et à les maintenir — je chiffre le coût réel pour que vous compariez honnêtement, plutôt que de remplacer un abonnement par un autre. Vos données restent en France ou en Europe.",
+				title: "Automatiser, pas tout reconstruire",
+				text: "Les automatisations se branchent sur vos outils existants : messagerie, logiciel de gestion, boutique en ligne, tableurs. Je ne remplace un logiciel que si c'est lui le problème, et dans ce cas on parle de développement sur mesure.",
 			},
 		],
 		typicalCase: {
 			title: "Un cas type, celui que je vois le plus souvent",
-			text: "Une TPE de 8 à 15 personnes, artisanat, négoce ou services. Quelqu'un — souvent le dirigeant — passe 2 à 4 heures par semaine à relancer des factures et à recopier des devis dans le logiciel de gestion. Le diagnostic pose un chiffre sur ces heures. Le premier chantier, ce sont presque toujours les relances ou la ressaisie : livré en quelques jours, utilisé tout de suite. Ce n'est pas un client nommé : c'est le schéma qui revient dans la plupart des visites.",
+			text: "Quelqu'un — souvent le dirigeant — passe 2 à 4 heures par semaine à relancer des factures et à recopier des devis dans le logiciel de gestion. Le diagnostic pose un chiffre sur ces heures. Le premier chantier, ce sont presque toujours les relances ou la ressaisie : livré en quelques jours, utilisé tout de suite. Ce n'est pas un client nommé : c'est le schéma qui revient dans la plupart des diagnostics.",
 		},
 		offers: [
 			{
-				name: "Diagnostic IA sur site",
+				name: "Diagnostic IA",
 				duration: "½ journée",
 				price: "450 €",
 				includes: [
-					"Une demi-journée dans vos locaux, en Alsace",
+					"Une demi-journée dans vos locaux en Alsace, ou à distance",
 					"Observation de vos tâches répétitives, avec vos équipes",
 					"Liste de 3 à 5 priorités chiffrées en heures gagnées",
 					"Un prix fixe annoncé pour chaque automatisation proposée",
@@ -196,10 +354,10 @@ export const services: Service[] = [
 					"Vos équipes formées à l'utiliser",
 					"Un mois de suivi inclus",
 				],
-				note: "Un process qui tourne, pas un logiciel complet. Pour un back-office ou un portail client, voyez l'offre logiciel sur mesure.",
+				note: "Un process qui tourne, pas un logiciel complet. Pour un back-office ou un portail client, voyez le développement sur mesure.",
 			},
 			{
-				name: "Formation IA sur site",
+				name: "Formation IA",
 				duration: "1 journée",
 				price: "900 €",
 				optional: true,
@@ -211,6 +369,9 @@ export const services: Service[] = [
 				],
 			},
 		],
+		offersTitle: "D'abord le diagnostic, ensuite un chantier",
+		offersDescription:
+			"Pas de régie, pas de devis à tiroirs : vous savez ce que vous payez avant de commencer. La formation IA est proposée en option.",
 		why: [
 			"15 ans d'expérience en développement logiciel, dont un ERP déployé en usine chez PSA.",
 			"Le code livré vous appartient : vous n'êtes prisonnier d'aucun prestataire.",
@@ -220,11 +381,11 @@ export const services: Service[] = [
 		faq: [
 			{
 				q: "Je ne suis pas du tout technique, c'est un problème ?",
-				a: "Non, c'est même le cas le plus fréquent. Je parle de votre métier et de votre temps, pas de technique. Vous n'avez rien à préparer avant ma visite.",
+				a: "Non, c'est même le cas le plus fréquent. Je parle de votre métier et de votre temps, pas de technique. Vous n'avez rien à préparer avant le diagnostic.",
 			},
 			{
 				q: "Vous vous déplacez où ?",
-				a: "À Mulhouse et dans tout le Haut-Rhin sans frais de déplacement, et partout en Alsace (Colmar, Strasbourg) ainsi qu'à Bâle et Fribourg-en-Brisgau.",
+				a: "À Mulhouse et dans tout le Haut-Rhin sans frais de déplacement, et partout en Alsace (Colmar, Strasbourg) ainsi qu'à Bâle et Fribourg-en-Brisgau. Ailleurs en France, le diagnostic se fait à distance.",
 			},
 			{
 				q: "Combien de temps avant de voir un gain ?",
@@ -239,30 +400,174 @@ export const services: Service[] = [
 				a: "Rien ne part sans votre accord. Pour les informations sensibles, j'utilise des modèles européens ou open source hébergés en Europe, et je prévois une validation humaine là où une erreur coûte cher.",
 			},
 			{
-				q: "Et si on a besoin d'un vrai logiciel, pas juste d'automatisation ?",
-				a: "C'est possible aussi : back-office, portail client, remplacement d'un vieux tableur. C'est l'objet de mon service « logiciel sur mesure et automatisation IA ».",
+				q: "Faut-il changer nos logiciels pour automatiser ?",
+				a: "Non. Les automatisations se branchent sur vos outils existants dès qu'ils le permettent. Je ne remplace un logiciel que si c'est lui le problème.",
 			},
 		],
-		areaServed: "Alsace, France",
 		calEvent: "diagnostic-pme",
 		ctaTitle: "Une demi-journée pour savoir quoi automatiser.",
 	},
 	{
-		slug: "logiciel-sur-mesure-automatisation-ia",
-		aliases: ["projet-sur-mesure-ia", "automatisation-ia"],
-		menuLabel: "Logiciel sur mesure et automatisation IA",
+		slug: "open-source-hebergement-souverain",
+		aliases: ["souverainete-open-source", "hebergement-devops"],
+		menuLabel: "Open source et hébergement souverain",
 		cardText:
-			"Back-office, portail client, outil métier, ou les saisies répétitives de vos équipes : je construis ce qui vous manque et j'automatise le reste.",
-		icon: icons.sparkles,
-		seoTitle: "Logiciel sur mesure et automatisation IA pour PME | Codelsior",
+			"Sortez des licences qui augmentent chaque année et hébergez vos données en France ou en Europe.",
+		highlights: [
+			"Alternatives open source (Sylius, Odoo, Nextcloud…)",
+			"Hébergement en France ou en Europe",
+			"Sauvegardes, supervision et maintenance",
+		],
+		entry: "Diagnostic dès 1 500 € HT",
+		icon: icons.server,
+		seoTitle:
+			"Open source et hébergement souverain en France ou en Europe | Codelsior",
 		metaDescription:
-			"Back-office, portail client, outil métier, automatisation des tâches répétitives : je développe avec l'IA les outils qui vous manquent, tout en gardant votre budget sous contrôle. Freelance en Alsace, partout en France.",
-		headline:
-			"Le projet que vous repoussez, les tâches que vous ne ferez plus.",
+			"Licences qui explosent, données hors d'Europe, dépendance à un éditeur : je vous aide à migrer vers l'open source et un hébergement en France ou en Europe, puis je l'opère. Diagnostic dès 1 500 € HT, hébergement et maintenance dès 190 € HT par mois.",
+		headline: "Reprenez le contrôle de vos données et de vos licences.",
 		subheadline:
-			"Back-office, portail client, outil de devis, saisie de factures, relances, ressaisies entre logiciels… Grâce au développement assisté par l'IA, je livre des outils sur mesure et des automatisations en quelques semaines, tout en gardant votre budget sous contrôle.",
+			"Données hébergées hors d'Europe, abonnements qui augmentent chaque année, éditeur qui décide à votre place… Je vous accompagne vers l'open source et un hébergement en France ou en Europe, et je peux l'opérer pour vous ensuite.",
+		audience: "Entreprises, associations, collectivités et acteurs publics",
+		pains: [
+			{
+				title: "Des licences qui explosent",
+				text: "Hausses annuelles, facturation par utilisateur, options devenues payantes : la facture ne fait que grimper.",
+			},
+			{
+				title: "Des données soumises au Cloud Act",
+				text: "Hébergées chez des acteurs américains, vos données peuvent être réclamées par une autorité étrangère.",
+			},
+			{
+				title: "Prisonnier de votre éditeur",
+				text: "Export impossible, fonctionnalités imposées, fin de support annoncée : vous subissez sa feuille de route.",
+			},
+			{
+				title: "Un hébergement que personne ne maîtrise",
+				text: "Déploiements à la main, sauvegardes jamais testées : le serveur tourne, mais personne ne sait vraiment comment.",
+			},
+		],
+		deliverables: [
+			{
+				title: "Diagnostic de dépendances",
+				text: "Où sont vos données, combien coûtent vos licences, quels risques vous courez : tout est cartographié.",
+			},
+			{
+				title: "E-commerce et ERP open source",
+				text: "Sylius à la place d'une boutique sous licence, Odoo ou Dolibarr à la place d'un ERP propriétaire, connectés entre eux.",
+			},
+			{
+				title: "Outils collaboratifs libres",
+				text: "Nextcloud, OnlyOffice, Mattermost, n8n : des alternatives crédibles aux suites américaines.",
+			},
+			{
+				title: "Hébergement en France ou en Europe",
+				text: "OVHcloud, Scaleway, Hetzner, Infomaniak… selon vos contraintes de coût et de conformité, migré sans coupure.",
+			},
+			{
+				title: "Docker, Traefik et CI/CD",
+				text: "Des environnements reproductibles et des déploiements automatisés, avec retour arrière sans stress.",
+			},
+			{
+				title: "Sauvegardes et supervision",
+				text: "Sauvegardes réellement testées, alertes avant vos clients, documentation remise.",
+			},
+		],
+		prose: [
+			{
+				title: "L'open source n'est pas gratuit",
+				text: "Les logiciels sont sans licence, mais il faut les héberger et les maintenir. Je chiffre le coût réel pour que vous compariez honnêtement, plutôt que de remplacer un abonnement par un autre.",
+			},
+			{
+				title: "Parfois, un outil sur mesure coûte moins cher",
+				text: "Quand un SaaS coûteux ne sert qu'à une petite partie de ses fonctions, le remplacer par un outil développé pour vous, avec l'IA, peut être rentabilisé en quelques mois.",
+			},
+		],
+		process: [
+			discoveryCall,
+			{
+				title: "Diagnostic souveraineté et licences",
+				text: "Cartographie de vos outils, de vos données et de votre hébergement, coûts actuels et économies possibles.",
+			},
+			{
+				title: "Plan de migration en 3 horizons",
+				text: "Les gains rapides d'abord, puis les chantiers structurants, jusqu'à la cible.",
+			},
+			{
+				title: "Migration, puis hébergement",
+				text: "Sans coupure de service, données reprises, équipes formées. Ensuite, je peux héberger et maintenir pour vous.",
+			},
+		],
+		offer: {
+			name: "Diagnostic souveraineté et licences",
+			duration: "2 à 4 jours",
+			price: "1 500 €",
+			priceDetail: "jusqu'à 10 postes · 2 400 € HT de 10 à 50 postes",
+			includes: [
+				"Inventaire de vos logiciels, SaaS, licences et hébergements",
+				"Carte des dépendances hors Europe et des risques associés",
+				"Coûts actuels et économies possibles",
+				"Alternatives open source ou européennes adaptées",
+				"Plan de migration en 3 horizons",
+			],
+		},
+		showMaintenance: true,
+		why: [
+			"Migration d'une boutique Shopware vers Sylius menée pour Tune (Allemagne).",
+			"Responsable de la migration des données lors des déploiements de l'ERP de PSA en usine.",
+			"J'opère au quotidien l'infrastructure multi-tenant de Bonjour Fun, sur des serveurs européens durcis.",
+			"Ancien responsable de l'infrastructure informatique de Tune (Allemagne).",
+		],
+		faq: [
+			{
+				q: "L'open source, c'est gratuit ?",
+				a: "Les logiciels sont sans licence, mais il faut les héberger et les maintenir. Le diagnostic chiffre le coût total réel pour que vous décidiez en connaissance de cause.",
+			},
+			{
+				q: "Faut-il tout migrer d'un coup ?",
+				a: "Non. Le plan en 3 horizons commence par les gains rapides et les données les plus sensibles.",
+			},
+			{
+				q: "Qui maintient les outils après la migration ?",
+				a: "Moi, via un forfait mensuel d'hébergement et de maintenance, ou votre équipe, que je documente et forme.",
+			},
+			{
+				q: "Faut-il tout passer sous Docker ?",
+				a: "Non. Je pars de votre existant et je ne conteneurise que ce qui apporte un vrai gain.",
+			},
+			{
+				q: "Travaillez-vous avec les collectivités ?",
+				a: "Oui. Le montant d'un diagnostic reste très en dessous des seuils de procédure, ce qui permet un achat direct simple.",
+			},
+		],
+		calEvent: "souverainete",
+		ctaTitle: "Combien vous coûte votre dépendance ?",
+	},
+	{
+		slug: "developpement-sur-mesure-ia",
+		aliases: [
+			"logiciel-sur-mesure-automatisation-ia",
+			"projet-sur-mesure-ia",
+			"renfort-et-infrastructure",
+			"renfort-developpeur",
+		],
+		menuLabel: "Développement sur mesure augmenté par l'IA",
+		cardText:
+			"Back-office, portail client, outil métier : un développeur senior et l'IA livrent en quelques semaines ce qu'une agence livre en quelques mois.",
+		highlights: [
+			"Outils métier, back-offices, portails clients",
+			"Prototype cliquable en 5 jours",
+			"Ou un senior en renfort de votre équipe",
+		],
+		entry: "Cadrage + prototype à 3 500 € HT",
+		icon: icons.sparkles,
+		seoTitle: "Développement sur mesure augmenté par l'IA | Codelsior",
+		metaDescription:
+			"Back-office, portail client, outil métier, remplacement d'Excel : je développe avec l'IA les outils qui vous manquent, en quelques semaines, tout en gardant votre budget sous contrôle. Ou je rejoins votre équipe en renfort. Freelance en Alsace, partout en France.",
+		headline: "Le projet que vous repoussez, livré en quelques semaines.",
+		subheadline:
+			"Back-office, portail client, outil de devis, remplacement d'un vieux tableur… Grâce au développement assisté par l'IA, je livre des outils sur mesure en quelques semaines, tout en gardant votre budget sous contrôle. L'IA accélère, je garde la main sur l'architecture et la qualité.",
 		audience:
-			"Dirigeants de PME, responsables métier, DAF et responsables des opérations",
+			"Dirigeants, responsables métier, CTO et équipes tech qui ont besoin d'un senior en plus",
 		pains: [
 			{
 				title: "Un devis d'agence à 50 000 €",
@@ -273,12 +578,8 @@ export const services: Service[] = [
 				text: "Une seule personne le comprend, tout le monde le redoute, et il casse toujours au pire moment.",
 			},
 			{
-				title: "Des heures perdues en saisie",
-				text: "Vos équipes recopient des factures, des bons de commande et des emails au lieu de faire leur vrai métier.",
-			},
-			{
-				title: "Des outils qui ne se parlent pas",
-				text: "Exports, ressaisies, erreurs de copier-coller : chaque logiciel est une île.",
+				title: "Une roadmap qui glisse",
+				text: "Les priorités s'empilent, l'équipe est saturée, et le recrutement prendra six mois.",
 			},
 		],
 		deliverables: [
@@ -295,31 +596,31 @@ export const services: Service[] = [
 				text: "Je reprends l'existant, migre les données et livre un outil web moderne et maintenable.",
 			},
 			{
-				title: "Traitement automatique des documents",
-				text: "Factures, bons de commande, contrats : extraction automatique et intégration dans vos outils.",
+				title: "E-commerce et ERP",
+				text: "Sylius, Magento, connecteurs ERP et paiement, migrations de plateforme et de données.",
 			},
 			{
-				title: "Synchronisation entre vos outils",
-				text: "CRM, ERP, e-commerce, comptabilité, messagerie : les données circulent seules, sans ressaisie.",
+				title: "Renfort de votre équipe",
+				text: "PHP/Symfony, Java, e-commerce : je rejoins votre équipe 2 à 3 jours par semaine, en remote ou sur site.",
 			},
 			{
-				title: "Assistants internes et IA souveraine",
-				text: "Un assistant qui répond à partir de vos procédures et de vos données, avec des modèles européens ou open source si elles sont sensibles.",
+				title: "Architecture et pratiques IA",
+				text: "Un regard senior sur vos choix techniques et votre dette, et les pratiques de développement assisté par l'IA partagées avec votre équipe.",
 			},
 		],
 		process: [
 			discoveryCall,
 			{
 				title: "Cadrage + prototype en 5 jours",
-				text: "Vous voyez et cliquez sur votre futur outil avant d'engager le budget de développement. Pour une TPE ou une PME, l'entrée peut aussi être un diagnostic d'une demi-journée sur site.",
+				text: "Vous voyez et cliquez sur votre futur outil avant d'engager le budget de développement. Pour un renfort : premier ticket livré dès la première semaine.",
 			},
 			{
-				title: "Développement et automatisations par itérations",
-				text: "Une livraison chaque semaine, testée par vous, en commençant par ce qui rapporte le plus. L'IA accélère, je garde la main sur l'architecture et la qualité.",
+				title: "Développement par itérations",
+				text: "Une livraison chaque semaine, testée par vous, en commençant par ce qui rapporte le plus.",
 			},
 			{
 				title: "Mise en production et suivi",
-				text: "Hébergement en France ou en Europe, mesure des heures gagnées, puis maintenance et évolutions si vous le souhaitez.",
+				text: "Hébergement en France ou en Europe, code et documentation remis, puis maintenance et évolutions si vous le souhaitez.",
 			},
 		],
 		offer: {
@@ -330,11 +631,15 @@ export const services: Service[] = [
 				"Atelier de cadrage (½ journée) avec vos équipes",
 				"Maquette cliquable des écrans clés",
 				"Backlog priorisé et chiffrage du MVP",
-				"Automatisations identifiées et chiffrées en heures gagnées",
 				"Recommandations d'architecture et d'hébergement",
 			],
-			note: "Montant intégralement déduit si vous lancez le développement avec moi. Le cadrage dessine l'outil : pour automatiser un seul process en quelques jours, l'offre TPE/PME est plus directe.",
+			note: "Montant intégralement déduit si vous lancez le développement avec moi. Pour automatiser un seul process en quelques jours, l'automatisation IA est plus directe.",
 		},
+		availability: [
+			"Projet au forfait, ou renfort en régie 2 à 3 jours par semaine",
+			"Remote, ou sur site en Alsace, à Bâle et à Fribourg-en-Brisgau",
+			"TJM communiqué lors de l'appel découverte",
+		],
 		comparison: {
 			rows: [
 				{
@@ -360,7 +665,7 @@ export const services: Service[] = [
 		why: [
 			"Je développe aujourd'hui Bonjour Fun avec l'IA : une plateforme SaaS qui fait tourner 10 marketplaces en production.",
 			"15 ans d'expérience, dont un ERP logistique chez PSA : je sais ce qu'est un logiciel métier qui doit tenir dans la durée.",
-			"Ancien pilote d'application chez PSA : je parle processus et métier, pas seulement technique.",
+			"Senior PHP/Symfony, Java et e-commerce : migrations Shopware vers Sylius (Tune) et Magento (Lightweight).",
 			"Vous êtes propriétaire du code, hébergé où vous voulez. Aucun verrouillage.",
 		],
 		faq: [
@@ -373,16 +678,8 @@ export const services: Service[] = [
 				a: "Pas de structure à financer (commercial, chef de projet, locaux), et l'IA qui prend en charge les parties répétitives du développement. Vous payez l'expertise, pas les heures de saisie.",
 			},
 			{
-				q: "Faut-il changer nos logiciels pour automatiser ?",
-				a: "Non. Les automatisations se branchent sur vos outils existants (messagerie, ERP, CRM, e-commerce, tableurs) dès qu'ils le permettent. Je ne remplace un logiciel que si c'est lui le problème.",
-			},
-			{
-				q: "Nos données vont-elles partir chez OpenAI ?",
-				a: "Seulement si vous le choisissez. Pour les données sensibles, je propose des modèles européens ou open source hébergés en Europe.",
-			},
-			{
-				q: "Et si l'IA se trompe ?",
-				a: "Je prévois une validation humaine là où une erreur coûte cher. L'IA prépare, votre équipe valide.",
+				q: "Vous pouvez rejoindre notre équipe plutôt que livrer un projet ?",
+				a: "Oui, en régie 2 à 3 jours par semaine. Je reste CTO de Bonjour Fun, ce qui me garde au contact de la production au quotidien. Mon cœur de métier est PHP/Symfony, l'e-commerce et l'ERP.",
 			},
 			{
 				q: "À qui appartient le code ?",
@@ -395,240 +692,6 @@ export const services: Service[] = [
 		],
 		calEvent: "projet-sur-mesure",
 		ctaTitle: "Parlons du projet que vous repoussez.",
-	},
-	{
-		slug: "souverainete-open-source",
-		secondary: true,
-		menuLabel: "Souveraineté et open source",
-		cardText:
-			"Hébergement en France ou en Europe, sortie des licences propriétaires.",
-		icon: icons.shield,
-		seoTitle:
-			"Souveraineté numérique et migration open source (e-commerce, ERP) | Codelsior",
-		metaDescription:
-			"Licences qui explosent, données hors d'Europe, dépendance à un éditeur : je vous aide à migrer vers l'open source et un hébergement en France ou en Europe, e-commerce et ERP en tête. Diagnostic à 1 500 € HT.",
-		headline: "Reprenez le contrôle de vos données et de vos licences.",
-		subheadline:
-			"Données hébergées hors d'Europe, abonnements qui augmentent chaque année, éditeur qui décide à votre place… Je vous accompagne vers l'open source et un hébergement en France ou en Europe.",
-		audience: "PME, ETI, collectivités et acteurs publics",
-		pains: [
-			{
-				title: "Des licences qui explosent",
-				text: "Hausses annuelles, facturation par utilisateur, options devenues payantes : la facture ne fait que grimper.",
-			},
-			{
-				title: "Des données soumises au Cloud Act",
-				text: "Hébergées chez des acteurs américains, vos données peuvent être réclamées par une autorité étrangère.",
-			},
-			{
-				title: "Prisonnier de votre éditeur",
-				text: "Export impossible, fonctionnalités imposées, fin de support annoncée : vous subissez sa feuille de route.",
-			},
-		],
-		deliverables: [
-			{
-				title: "Diagnostic de dépendances",
-				text: "Où sont vos données, combien coûtent vos licences, quels risques vous courez : tout est cartographié.",
-			},
-			{
-				title: "E-commerce open source",
-				text: "Migration vers Sylius : catalogue, clients, commandes et référencement repris.",
-			},
-			{
-				title: "ERP et gestion",
-				text: "Odoo ou Dolibarr à la place d'un ERP sous licence, connecté à votre e-commerce.",
-			},
-			{
-				title: "Hébergement en France ou en Europe",
-				text: "OVHcloud, Scaleway, Hetzner, Infomaniak… selon vos contraintes de coût et de conformité.",
-			},
-			{
-				title: "Outils collaboratifs libres",
-				text: "Nextcloud, OnlyOffice, Mattermost, n8n : des alternatives crédibles aux suites américaines.",
-			},
-			{
-				title: "Un outil sur mesure à la place d'un SaaS",
-				text: "Parfois, le plus économique est de remplacer un abonnement coûteux par un outil développé pour vous, avec l'IA.",
-			},
-		],
-		process: [
-			discoveryCall,
-			{
-				title: "Diagnostic souveraineté et licences",
-				text: "Cartographie de vos outils et de vos données, coûts actuels et économies possibles.",
-			},
-			{
-				title: "Plan de migration en 3 horizons",
-				text: "Les gains rapides d'abord, puis les chantiers structurants, jusqu'à la cible.",
-			},
-			{
-				title: "Migration accompagnée",
-				text: "Sans coupure de service, données reprises, équipes formées et documentation livrée.",
-			},
-		],
-		offer: {
-			name: "Diagnostic souveraineté et licences",
-			duration: "2 à 4 jours",
-			price: "1 500 €",
-			priceDetail:
-				"pour une TPE (moins de 10 postes) · 2 400 € HT pour une PME ou une collectivité (10 à 50 postes)",
-			includes: [
-				"Inventaire de vos logiciels, SaaS et licences",
-				"Carte des dépendances hors Europe et des risques associés",
-				"Coûts actuels et économies possibles",
-				"Alternatives open source ou européennes adaptées",
-				"Plan de migration en 3 horizons",
-			],
-		},
-		why: [
-			"Migration d'une boutique Shopware vers Sylius menée pour Tune (Allemagne).",
-			"Responsable de la migration des données lors des déploiements de l'ERP de PSA en usine.",
-			"J'héberge mes propres projets sur des serveurs européens, durcis et maintenus.",
-		],
-		faq: [
-			{
-				q: "L'open source, c'est gratuit ?",
-				a: "Les logiciels sont sans licence, mais il faut les héberger et les maintenir. Le diagnostic chiffre le coût total réel pour que vous décidiez en connaissance de cause.",
-			},
-			{
-				q: "Faut-il tout migrer d'un coup ?",
-				a: "Non. Le plan en 3 horizons commence par les gains rapides et les données les plus sensibles.",
-			},
-			{
-				q: "Qui maintient les outils après la migration ?",
-				a: "Je documente et je forme vos équipes ou votre prestataire. Pour les applications que je livre, je propose aussi un forfait d'hébergement et de maintenance.",
-			},
-			{
-				q: "Travaillez-vous avec les collectivités ?",
-				a: "Oui. Le montant d'un diagnostic reste très en dessous des seuils de procédure, ce qui permet un achat direct simple.",
-			},
-		],
-		calEvent: "souverainete",
-		ctaTitle: "Combien vous coûte votre dépendance ?",
-	},
-	{
-		slug: "renfort-et-infrastructure",
-		aliases: ["renfort-developpeur", "hebergement-devops"],
-		secondary: true,
-		menuLabel: "Renfort et infrastructure",
-		cardText:
-			"Pour les équipes tech : un développeur senior en renfort 2 à 3 jours par semaine, et une infra sécurisée, automatisée, documentée.",
-		icon: icons.users,
-		seoTitle:
-			"Renfort développeur senior et infrastructure (DevOps, hébergement) | Codelsior",
-		metaDescription:
-			"Développeur freelance senior (15 ans) en renfort de votre équipe — PHP/Symfony, Sylius, Magento, ERP — et mise en sécurité de votre hébergement : Docker, Traefik, CI/CD, sauvegardes, serveurs en France ou en Europe.",
-		headline: "Un senior de plus dans votre équipe, ou sur votre infra.",
-		subheadline:
-			"Roadmap qui glisse, migration à mener, déploiements à la main, sauvegardes jamais testées ? Je rejoins votre équipe en régie 2 à 3 jours par semaine, et je sécurise, automatise et documente votre hébergement, en France ou en Europe.",
-		audience: "CTO, lead devs, DSI de PME et de scale-ups, éditeurs SaaS",
-		pains: [
-			{
-				title: "Une roadmap qui glisse",
-				text: "Les priorités s'empilent, l'équipe est saturée et les clients attendent.",
-			},
-			{
-				title: "Un recrutement qui prend 6 mois",
-				text: "Et pendant ce temps, le projet n'avance pas.",
-			},
-			{
-				title: "Des déploiements qui font peur",
-				text: "À la main, le vendredi soir, en croisant les doigts.",
-			},
-			{
-				title: "Des sauvegardes jamais testées",
-				text: "Elles existent sans doute. Mais le jour où il faudra restaurer…",
-			},
-		],
-		deliverables: [
-			{
-				title: "PHP et Symfony",
-				text: "API, back-offices, refontes et montées de version, avec des tests.",
-			},
-			{
-				title: "E-commerce et ERP",
-				text: "Sylius, Magento, migrations de plateforme, Java, connecteurs ERP et paiement, migrations de données.",
-			},
-			{
-				title: "Architecture, revue de code et IA",
-				text: "Un regard senior sur vos choix techniques et votre dette, et les pratiques de développement assisté par l'IA partagées avec votre équipe.",
-			},
-			{
-				title: "Audit et durcissement",
-				text: "SSH, pare-feu, mises à jour, exposition des services : les failles fermées une par une.",
-			},
-			{
-				title: "Docker, Traefik et CI/CD",
-				text: "Des environnements reproductibles et des déploiements automatisés, avec retour arrière sans stress.",
-			},
-			{
-				title: "Sauvegardes, supervision et migration",
-				text: "Sauvegardes réellement testées, alertes avant vos clients, et migration vers un cloud européen sans coupure.",
-			},
-		],
-		process: [
-			discoveryCall,
-			{
-				title: "Onboarding, ou audit infra (1 jour)",
-				text: "Pour un renfort : accès, lecture du code, premier ticket livré dès la première semaine. Pour une infra : revue complète, rapport priorisé et restitution.",
-			},
-			{
-				title: "Intégration à vos rituels",
-				text: "Sprints, revues, points d'équipe : en remote ou sur site en Alsace. Côté infra, les risques critiques d'abord, puis l'automatisation et la supervision.",
-			},
-			{
-				title: "Passation et documentation",
-				text: "Vous devenez autonomes, rien ne repart avec moi, et je reste joignable en cas de besoin.",
-			},
-		],
-		offer: {
-			name: "Audit infra et sécurité",
-			duration: "1 jour",
-			price: "1 190 €",
-			priceDetail:
-				"pour 1 serveur ou 1 stack · +450 € HT par serveur supplémentaire",
-			includes: [
-				"Revue SSH, pare-feu et mises à jour",
-				"Analyse Docker, Traefik et certificats TLS",
-				"Vérification des sauvegardes et de l'exposition aux CVE",
-				"Rapport priorisé et restitution d'une heure",
-			],
-		},
-		availability: [
-			"2 à 3 jours par semaine",
-			"Remote, ou sur site en Alsace, à Bâle et à Fribourg-en-Brisgau",
-			"Régie au TJM, communiqué lors de l'appel découverte",
-		],
-		why: [
-			"Senior PHP/Symfony, Java et e-commerce : 15 ans de projets en production.",
-			"Migrations réalisées : Shopware vers Sylius (Tune), montée de version Magento (Lightweight).",
-			"J'opère au quotidien l'infrastructure multi-tenant de Bonjour Fun : 10 marketplaces, domaines personnalisés et SSL automatisé.",
-			"Ancien responsable de l'infrastructure informatique de Tune (Allemagne).",
-		],
-		faq: [
-			{
-				q: "Pourquoi 2 à 3 jours par semaine ?",
-				a: "Je reste CTO de Bonjour Fun, ce qui me garde au contact de la production au quotidien. Ce rythme convient à un renfort durable comme à une migration ciblée.",
-			},
-			{
-				q: "Quel est votre TJM ?",
-				a: "Il dépend de la durée et du périmètre de la mission. Je vous le communique dès l'appel découverte, sans détour.",
-			},
-			{
-				q: "Et si notre stack est différente ?",
-				a: "Mon cœur de métier est PHP/Symfony, l'e-commerce et l'ERP, et je m'adapte vite aux stacks voisines. Si ce n'est pas le bon fit, je vous le dirai dès l'appel.",
-			},
-			{
-				q: "Faites-vous de l'infogérance ?",
-				a: "Pour les applications que je développe, oui, via un forfait mensuel. Pour le reste de votre parc, cela dépend du périmètre : parlons-en.",
-			},
-			{
-				q: "Faut-il tout passer sous Docker ?",
-				a: "Non. Je pars de votre existant et je ne conteneurise que ce qui apporte un vrai gain.",
-			},
-		],
-		calEvent: "renfort",
-		ctaTitle: "Besoin d'un senior dès la semaine prochaine ?",
 	},
 ];
 
@@ -668,16 +731,6 @@ export const maintenancePlans = [
 export function serviceUrl(service: Service) {
 	return `/services/${service.slug}`;
 }
-
-export const featuredService = services.find((service) => service.featured);
-
-export const primaryServices = services.filter(
-	(service) => !service.secondary && !service.featured,
-);
-
-export const secondaryServices = services.filter(
-	(service) => service.secondary,
-);
 
 // Tags (projets, articles, témoignages) rattachés à un service : son slug
 // actuel et tous ses anciens slugs.

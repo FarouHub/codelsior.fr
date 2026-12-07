@@ -4,10 +4,9 @@ import { type Service, serviceUrl } from "../../collections/services";
 interface Props {
 	service: Service;
 	compact?: boolean;
-	featured?: boolean;
 }
 
-const { service, compact = false, featured = false } = Astro.props;
+const { service, compact = false } = Astro.props;
 ---
 
 {
@@ -32,10 +31,7 @@ const { service, compact = false, featured = false } = Astro.props;
   ) : (
     <a
       href={serviceUrl(service)}
-      class:list={[
-        "group relative flex h-full flex-col rounded-card bg-surface p-6 no-underline transition hover:-translate-y-0.5",
-        featured && "ring-2 ring-accent",
-      ]}
+      class="group relative flex h-full flex-col rounded-card bg-surface p-6 no-underline transition hover:-translate-y-0.5"
     >
       <span class="mb-4 flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">

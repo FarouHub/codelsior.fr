@@ -1,51 +1,51 @@
 [
   {
-    "dates": "Septembre 2020 · Maintenant",
-    "role": "CTO · Co-fondateur · Associé",
-    "company": "Bonjour Fun · Sélestat, France",
-    "description": "Développement d'une marketplace en SaaS pour les destinations touristiques. Associé, Stratégie, Gestion de projet, DevOps, Développement web/métier.",
+    "dates": "Décembre 2023 · Aujourd'hui",
+    "role": "CTO · Cofondateur",
+    "company": "Bonjour Fun · plateforme SaaS de réservation d'activités touristiques",
+    "description": "",
+    "highlights": [
+      "Produit full stack : plateforme multi-tenant conçue et développée de bout en bout en React, Next.js, TypeScript et Node.js. Plus de 4 000 activités, 3 M€ de ventes en ligne.",
+      "Paiements : architecture Stripe Connect sur environ 150 comptes — encaissements, reversements, réconciliation comptable, conformité TVA européenne.",
+      "Intégrations : synchronisation en temps réel avec les logiciels des prestataires, via API REST et webhooks.",
+      "IA agentique : développement piloté par agents IA (Claude Code), de la spécification aux tests. Pipelines LLM de classification de données.",
+      "Clients et équipe : recueil du besoin avec les clients et les commerciaux, choix d'architecture, mise en production, encadrement de l'équipe technique."
+    ],
     "logo": "/assets/images/experiences/bonjour_fun_logo.jpg"
   },
   {
-    "dates": "Juin 2021 · Novembre 2023",
+    "dates": "2021 · 2023",
     "role": "IT Specialist",
     "company": "Tune GmbH · Buggingen, Allemagne",
-    "description": "Responsable de l'infrastructure informatique. Développement modules métiers. Lancement du site e-commerce.",
+    "description": "",
+    "highlights": [
+      "Planification de la chaîne logistique par projection des stocks dans le temps. Modules métier autour de l'ERP Weclapp (API REST).",
+      "Site e-commerce et infrastructure IT, dans un environnement international."
+    ],
     "logo": "/assets/images/experiences/tunebicycleparts_logo.jpg"
   },
   {
-    "dates": "Septembre 2018 · Août 2020",
-    "role": "CTO · Freelance",
-    "company": "Greencub · Ste Croix aux mines, France",
-    "description": "Développement web/métier sous Symfony",
+    "dates": "Depuis 2018",
+    "role": "Architecte et développeur indépendant",
+    "company": "Greencub · client principal, en indépendant (Codelsior)",
+    "description": "Applications web sur mesure (Symfony, Sylius, Magento, WordPress) pour des clients en France et en Allemagne, du cadrage à la mise en production.",
+    "highlights": [],
     "logo": "/assets/images/experiences/greencub_logo.jpg"
   },
   {
-    "dates": "2015 · Août 2018",
-    "role": "Pilote d'application",
-    "company": "Groupe PSA · Mulhouse, France",
-    "description": "Ce poste se situe à mi-chemin entre le technique et le fonctionnel. Cela signifie que je traite de tous les problèmes qui peuvent survenir au cours de la vie de l'application. Parallèlement à ce poste principal, je suis « responsable de la migration des données ». Je joue ce rôle lorsque nous devons déployer notre ERP dans une usine. Il s'agit de gérer toutes les étapes du transfert des données des anciens systèmes logistiques vers le nouveau. J'ai la responsabilité de construire et de suivre un planning, de définir et d'exécuter des tests, d'apporter une assistance approfondie au client (déplacements sur les sites industriels).",
+    "dates": "2015 · 2018",
+    "role": "Pilote global d'application, équipe RUN",
+    "company": "Groupe PSA · projet CORAIL, ERP logistique des usines",
+    "description": "Référent fonctionnel et technique d'un système critique, entre utilisateurs métier, développement et support. Astreinte 24/7. Responsable de la migration des données lors des déploiements de l'ERP en usine.",
+    "highlights": [],
     "logo": "/assets/images/experiences/psa.jpg"
   },
   {
-    "dates": "Janvier 2012 · 2015",
-    "role": "Développeur Sénior",
-    "company": "Groupe PSA · Mulhouse, France",
-    "description": "Développement d'un ERP visant à la refonte des systèmes logistiques de l'entreprise.",
+    "dates": "2010 · 2015",
+    "role": "Ingénieur d'études systèmes d'information",
+    "company": "Groupe PSA · projet CORAIL, mission initiée via Abylsen",
+    "description": "Développement full stack Java / Spring. Contribution aux algorithmes de calcul des stocks des usines.",
+    "highlights": [],
     "logo": "/assets/images/experiences/psa.jpg"
-  },
-  {
-    "dates": "Septembre 2010 · Décembre 2011",
-    "role": "Consultant · Développeur JAVA full-stack",
-    "company": "Abylsen · Mulhouse, France",
-    "description": "Développement d'un ERP visant à la refonte des systèmes logistiques de l'entreprise.",
-    "logo": "/assets/images/experiences/abylsen_logo.jpg"
-  },
-  {
-    "dates": "Janvier 2010 · Août 2010 ",
-    "role": "Stage",
-    "company": "Sogeti · Bâle, Suisse",
-    "description": "Exploration des offres Cloud pour les applications de BI.",
-    "logo": "/assets/images/experiences/sogeti_logo.jpg"
   }
 ]

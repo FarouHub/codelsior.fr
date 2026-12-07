@@ -4,7 +4,7 @@ title: "5 tâches qu'une PME peut automatiser dès demain"
 description: "Relances de factures, devis à ressaisir, tri des mails, rapport du lundi, documents qui reviennent chaque mois : cinq tâches répétitives que l'on peut confier à une machine, avec le temps gagné et ce que ça coûte vraiment."
 dateFormatted: Nov 26th, 2026
 draft: false
-services: [pme-alsace, logiciel-sur-mesure-automatisation-ia]
+services: [automatisation-ia, developpement-sur-mesure-ia]
 ---
 
 Dans la plupart des entreprises que je visite, personne ne manque de travail.
@@ -125,6 +125,6 @@ annoncés d'avance :
 
 Je me déplace à Mulhouse, dans tout le Haut-Rhin et partout en Alsace. Si vous
 voulez savoir ce qui, chez vous, mérite d'être automatisé en premier :
-[l'offre pour les TPE et PME d'Alsace](/services/pme-alsace) détaille comment ça
+[l'offre d'automatisation IA](/services/automatisation-ia) détaille comment ça
 se passe, ou écrivez-moi simplement à
 [contact@codelsior.fr](mailto:contact@codelsior.fr).

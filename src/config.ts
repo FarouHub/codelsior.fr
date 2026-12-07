@@ -36,11 +36,11 @@ export const seoGeoPromo = {
 // Événements attendus côté Cal.com (le `calEvent` d'un service doit porter
 // le même slug) :
 //   decouverte        Appel découverte · 30 min
-//   diagnostic-pme    Diagnostic PME – échange de 30 min · offre TPE/PME
-//                     d'Alsace (à créer dans Cal.com)
-//   projet-sur-mesure Logiciel sur mesure et automatisation IA · 30 min
-//   souverainete      Souveraineté et open source · 30 min
-//   renfort           Renfort et infrastructure · 30 min
+//   decouverte        aussi utilisé par « Contrôle technique de votre site »
+//   diagnostic-pme    Automatisation IA · diagnostic, 30 min (à créer
+//                     dans Cal.com ; slug historique conservé)
+//   projet-sur-mesure Développement sur mesure augmenté par l'IA · 30 min
+//   souverainete      Open source et hébergement souverain · 30 min
 export const booking = {
 	base: "https://cal.com/codelsior",
 	defaultEvent: "decouverte",

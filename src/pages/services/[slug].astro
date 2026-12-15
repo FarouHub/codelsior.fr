@@ -19,7 +19,7 @@ import SectionTitle from "../../components/landing/section-title.astro";
 import ServiceCard from "../../components/landing/service-card.astro";
 import Testimonials from "../../components/landing/testimonials.astro";
 import Project from "../../components/project.astro";
-import { site } from "../../config";
+import { proof, site } from "../../config";
 import Layout from "../../layouts/main.astro";
 
 export function getStaticPaths() {
@@ -34,9 +34,16 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const relatedProjects = projects
-	.filter((project) => matchesService(service, project.services))
-	.slice(0, 3);
+// Les références hors Bonjour Fun (migrations e-commerce, etc.) passent
+// d'abord ; les marketplaces, toutes bâties sur la même plateforme, ne
+// comptent que pour une carte.
+const matching = projects.filter((project) =>
+	matchesService(service, project.services),
+);
+const relatedProjects = [
+	...matching.filter((project) => !project.group),
+	...matching.filter((project) => project.group).slice(0, 1),
+].slice(0, 3);
 const relatedPosts = (
 	await getCollection(
 		"post",
@@ -303,9 +310,9 @@ const jsonLd = [
         <div class="md:col-span-3">
           <SectionTitle
             eyebrow="Pourquoi moi"
-            title={`${site.owner}, développeur senior augmenté par l'IA`}
+            title={`${site.owner}, développeur senior`}
           />
-          <CheckList items={service.why} />
+          <CheckList items={[proof.sentence, ...service.why]} />
           <a
             href="/a-propos"
             class="inline-block mt-5 text-sm font-semibold text-brand dark:text-accent hover:underline"

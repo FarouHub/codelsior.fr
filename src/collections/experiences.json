@@ -6,7 +6,7 @@
     "description": "",
     "highlights": [
       "Produit full stack : plateforme multi-tenant conçue et développée de bout en bout en React, Next.js, TypeScript et Node.js. Plus de 4 000 activités, 3 M€ de ventes en ligne.",
-      "Paiements : architecture Stripe Connect sur environ 150 comptes — encaissements, reversements, réconciliation comptable, conformité TVA européenne.",
+      "Paiements : architecture Stripe Connect, plus de 200 prestataires encaissés — encaissements, reversements, réconciliation comptable, conformité TVA européenne.",
       "Intégrations : synchronisation en temps réel avec les logiciels des prestataires, via API REST et webhooks.",
       "IA agentique : développement piloté par agents IA (Claude Code), de la spécification aux tests. Pipelines LLM de classification de données.",
       "Clients et équipe : recueil du besoin avec les clients et les commerciaux, choix d'architecture, mise en production, encadrement de l'équipe technique."

@@ -208,9 +208,9 @@ export const services: Service[] = [
 		offersDescription:
 			"La visibilité d'un côté, la sécurité et les versions de l'autre. Prenez l'un, l'autre ou les deux.",
 		why: [
-			"15 ans de développement web et e-commerce : je connais les sites de l'intérieur, pas seulement leurs scores.",
+			"16 ans de développement web et e-commerce : je connais les sites de l'intérieur, pas seulement leurs scores.",
 			"Montées de version déjà menées : Magento (Lightweight), Shopware vers Sylius (Tune).",
-			"J'opère au quotidien l'infrastructure de Bonjour Fun : 10 marketplaces, domaines personnalisés, SSL automatisé.",
+			"J'opère au quotidien l'infrastructure de Bonjour Fun : domaines personnalisés, SSL automatisé, serveurs durcis.",
 			"Je corrige moi-même : pas de rapport de 80 pages qui finit dans un tiroir.",
 		],
 		faq: [
@@ -373,7 +373,7 @@ export const services: Service[] = [
 		offersDescription:
 			"Pas de régie, pas de devis à tiroirs : vous savez ce que vous payez avant de commencer. La formation IA est proposée en option.",
 		why: [
-			"15 ans d'expérience en développement logiciel, dont un ERP déployé en usine chez PSA.",
+			"16 ans d'expérience en développement logiciel, dont un ERP déployé en usine chez PSA.",
 			"Le code livré vous appartient : vous n'êtes prisonnier d'aucun prestataire.",
 			"Hébergement en France ou en Europe, et vos données ne partent pas ailleurs.",
 			"Un interlocuteur unique, installé en Alsace, qui se déplace chez vous.",
@@ -550,7 +550,7 @@ export const services: Service[] = [
 			"renfort-et-infrastructure",
 			"renfort-developpeur",
 		],
-		menuLabel: "Développement sur mesure augmenté par l'IA",
+		menuLabel: "Développement sur mesure",
 		cardText:
 			"Back-office, portail client, outil métier : un développeur senior et l'IA livrent en quelques semaines ce qu'une agence livre en quelques mois.",
 		highlights: [
@@ -560,7 +560,8 @@ export const services: Service[] = [
 		],
 		entry: "Cadrage + prototype à 3 500 € HT",
 		icon: icons.sparkles,
-		seoTitle: "Développement sur mesure augmenté par l'IA | Codelsior",
+		seoTitle:
+			"Développement sur mesure : votre outil en quelques semaines | Codelsior",
 		metaDescription:
 			"Back-office, portail client, outil métier, remplacement d'Excel : je développe avec l'IA les outils qui vous manquent, en quelques semaines, tout en gardant votre budget sous contrôle. Ou je rejoins votre équipe en renfort. Freelance en Alsace, partout en France.",
 		headline: "Le projet que vous repoussez, livré en quelques semaines.",
@@ -643,9 +644,9 @@ export const services: Service[] = [
 		comparison: {
 			rows: [
 				{
-					label: "Budget",
+					label: "Budget du MVP",
 					agency: "15 000 à 45 000 € HT",
-					me: "À partir de 6 000 € HT",
+					me: "À partir de 6 000 € HT au total, prototype à 3 500 € HT compris",
 				},
 				{
 					label: "Délai",
@@ -663,8 +664,8 @@ export const services: Service[] = [
 		},
 		showMaintenance: true,
 		why: [
-			"Je développe aujourd'hui Bonjour Fun avec l'IA : une plateforme SaaS qui fait tourner 10 marketplaces en production.",
-			"15 ans d'expérience, dont un ERP logistique chez PSA : je sais ce qu'est un logiciel métier qui doit tenir dans la durée.",
+			"Je développe Bonjour Fun avec l'IA : une seule plateforme SaaS multi-tenant derrière les 10 marketplaces.",
+			"16 ans d'expérience, dont un ERP logistique chez PSA : je sais ce qu'est un logiciel métier qui doit tenir dans la durée.",
 			"Senior PHP/Symfony, Java et e-commerce : migrations Shopware vers Sylius (Tune) et Magento (Lightweight).",
 			"Vous êtes propriétaire du code, hébergé où vous voulez. Aucun verrouillage.",
 		],

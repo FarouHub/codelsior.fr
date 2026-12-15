@@ -3,6 +3,7 @@ import "../assets/css/main.css";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
 import { site, umami } from "../config";
+import { cleanPath } from "../lib/clean-path";
 
 interface Props {
 	title: string;
@@ -14,11 +15,11 @@ interface Props {
 
 const {
 	title,
-	description = "Développeur freelance senior augmenté par l'IA : logiciels sur mesure, automatisation, souveraineté numérique, renfort d'équipe et DevOps. Alsace, partout en France.",
+	description = "Développeur freelance senior : contrôle technique de site, automatisation, open source et hébergement souverain, développement sur mesure livré en quelques semaines. Alsace, partout en France.",
 	jsonLd = [],
 	bleed = false,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const canonical = new URL(cleanPath(Astro.url.pathname), site.url).href;
 const ogImage = new URL("/assets/images/cover.png", site.url).href;
 ---
 

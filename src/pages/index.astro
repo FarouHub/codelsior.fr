@@ -8,14 +8,14 @@ import CtaBanner from "../components/landing/cta-banner.astro";
 import ItemGrid from "../components/landing/item-grid.astro";
 import SectionTitle from "../components/landing/section-title.astro";
 import ServicesGrid from "../components/landing/services-grid.astro";
-import { site } from "../config";
+import { proof, site } from "../config";
 import Layout from "../layouts/main.astro";
 
 const stats = [
-	{ value: "15 ans", label: "d'expérience en développement" },
-	{ value: "10", label: "marketplaces en production" },
-	{ value: "100 %", label: "du code livré vous appartient" },
-	{ value: "FR · UE", label: "hébergement en France ou en Europe" },
+	{ value: "16 ans", label: "d'expérience en développement" },
+	{ value: "10", label: "marketplaces lancées avec Bonjour Fun" },
+	{ value: "3 M€", label: "de ventes en ligne" },
+	{ value: "200+", label: "prestataires encaissés via Stripe Connect" },
 ];
 
 const companies = [
@@ -75,7 +75,7 @@ const jsonLd = [
 
 <Layout
   bleed
-  title="Codelsior · Développeur senior augmenté par l'IA, en Alsace"
+  title="Codelsior · Un développeur senior, votre outil en quelques semaines · Alsace"
   description="Contrôle technique de site (SEO, GEO, sécurité, montées de version), automatisation IA, open source et hébergement souverain, développement sur mesure. Prix d'entrée fixes. Freelance à Mulhouse, en Alsace et partout en France."
   jsonLd={jsonLd}
 >
@@ -88,8 +88,11 @@ const jsonLd = [
           </span>
         </p>
         <h1 class="heading-gradient mt-5 max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-          Un développeur senior, augmenté par l'IA, pour votre informatique.
+          Un développeur senior, votre outil en quelques semaines.
         </h1>
+        <p class="mt-5 max-w-xl border-l-4 border-accent pl-4 text-base leading-relaxed font-semibold tracking-[-0.019em] text-ink">
+          {proof.sentence}
+        </p>
         <p class="mt-5 max-w-xl text-lg leading-relaxed tracking-[-0.019em] text-ink">
           Je contrôle votre site, j'automatise vos tâches répétitives, je vous libère des licences et je développe les outils qui vous manquent. Quatre offres, chacune avec un point d'entrée à prix fixe.
         </p>

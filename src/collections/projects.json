@@ -7,7 +7,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": true
   },
   {
     "name": "Experience Côte d'Azur",
@@ -17,7 +19,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": true
   },
   {
     "name": "Bonjour Alsace",
@@ -27,7 +31,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": true
   },
   {
     "name": "Oise Fun",
@@ -37,7 +43,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": false
   },
   {
     "name": "Exploregion",
@@ -47,7 +55,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": false
   },
   {
     "name": "Résa Vignerons Indépendants",
@@ -57,7 +67,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": true
   },
   {
     "name": "Perpignan Expériences",
@@ -67,7 +79,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": false
   },
   {
     "name": "Tourisme Agadir Souss Massa",
@@ -77,7 +91,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": false
   },
   {
     "name": "Tarn Expériences",
@@ -87,7 +103,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": false
   },
   {
     "name": "La Vienne Expériences",
@@ -97,7 +115,9 @@
     "services": [
       "projet-sur-mesure-ia",
       "hebergement-devops"
-    ]
+    ],
+    "group": "bonjour-fun",
+    "featured": false
   },
   {
     "name": "Tune",
@@ -107,7 +127,8 @@
     "services": [
       "renfort-developpeur",
       "souverainete-open-source"
-    ]
+    ],
+    "featured": true
   },
   {
     "name": "Lightweight",
@@ -115,7 +136,9 @@
     "image": "/assets/images/projects/lightweight.jpg",
     "url": "https://shop.lightweight.info",
     "services": [
-      "renfort-developpeur"
-    ]
+      "renfort-developpeur",
+      "souverainete-open-source"
+    ],
+    "featured": true
   }
 ]

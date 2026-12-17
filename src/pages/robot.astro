@@ -1,0 +1,105 @@
+---
+import PageHeading from "../components/page-heading.astro";
+import { site } from "../config";
+import Layout from "../layouts/main.astro";
+
+// Page vers laquelle pointe le User-Agent de l'outil de prospection
+// (dépôt codelsiorprospection, prospect/config.py). Garder les deux en phase :
+// nom du robot, nombre de requêtes, délai.
+const robot = {
+	token: "CodelsiorSiteCheck",
+	userAgent:
+		"CodelsiorSiteCheck/1.0 (+https://codelsior.fr/robot; controle passif, une visite)",
+	maxRequests: 10,
+	delaySeconds: 2,
+};
+
+const optOutMail = `mailto:${site.email}?subject=${encodeURIComponent("Opposition CodelsiorSiteCheck")}`;
+---
+
+<Layout
+  title="CodelsiorSiteCheck, le robot de contrôle de sites - Codelsior"
+  description="Ce que fait le robot CodelsiorSiteCheck sur votre site, ce qu'il ne fait jamais, et comment vous opposer à son passage ou à la prospection."
+>
+  <article class="site-wrap py-16">
+    <PageHeading
+      title="CodelsiorSiteCheck"
+      description="Vous avez vu passer ce robot dans les journaux de votre serveur ? Voici ce qu'il a fait, pourquoi, et comment ne plus le revoir."
+    />
+
+    <div class="prose prose-lg mt-10 max-w-3xl">
+      <p>
+        Il s'identifie ainsi :<br />
+        <code>{robot.userAgent}</code>
+      </p>
+
+      <h2>Qui l'utilise et pourquoi</h2>
+      <p>
+        Je suis {site.owner}, développeur web indépendant près de Mulhouse
+        ({site.name}). Ce robot regarde, une fois, la partie publique des sites
+        d'entreprises du Haut-Rhin pour repérer les sites qui ont besoin d'une
+        mise à jour : logiciel qui ne reçoit plus de correctifs de sécurité,
+        certificat expiré, page non adaptée aux mobiles, référencement de base
+        incomplet.
+      </p>
+      <p>
+        Ces constats peuvent servir à vous proposer, par un e-mail
+        professionnel envoyé à l'adresse publique de l'entreprise, un contrôle
+        technique de votre site, en commençant par un appel découverte
+        gratuit de 30 minutes. Les données ne sont ni vendues ni
+        cédées.
+      </p>
+
+      <h2>Ce qu'il lit</h2>
+      <ul>
+        <li>le fichier <code>robots.txt</code>, en premier, et il en respecte les règles ;</li>
+        <li>la page d'accueil, et sa version <code>http://</code> pour voir si elle redirige vers <code>https://</code> ;</li>
+        <li>un ou deux fichiers CSS ou JavaScript du site, pour lire leur numéro de version ;</li>
+        <li>le plan du site (<code>sitemap.xml</code>), le fichier <code>llms.txt</code> s'il existe, et la page de mentions légales ou de contact ;</li>
+        <li>un fichier public de version du CMS, seulement si <code>robots.txt</code> l'autorise.</li>
+      </ul>
+      <p>
+        Au total, {robot.maxRequests} requêtes au plus par site, espacées d'au
+        moins {robot.delaySeconds} secondes, en une seule visite. Deux sites
+        hébergés sur le même serveur ne sont jamais visités en même temps.
+      </p>
+
+      <h2>Ce qu'il ne fait jamais</h2>
+      <ul>
+        <li>remplir un formulaire, se connecter ou tenter de deviner un mot de passe ;</li>
+        <li>chercher ou tester une faille de sécurité ;</li>
+        <li>parcourir tout le site ou revenir régulièrement ;</li>
+        <li>visiter une page que votre <code>robots.txt</code> interdit.</li>
+      </ul>
+
+      <h2>Données conservées</h2>
+      <p>
+        Le robot ne garde que des informations publiques sur l'entreprise :
+        adresse du site, constats techniques, coordonnées affichées sur le
+        site. Une copie des pages lues est conservée comme preuve des constats.
+        La base légale est l'intérêt légitime à prospecter des professionnels
+        pour une offre liée à leur activité.
+      </p>
+
+      <h2>Vous opposer à son passage ou à la prospection</h2>
+      <p>Deux moyens, au choix :</p>
+      <ul>
+        <li>
+          écrire à <a href={optOutMail}>{site.email}</a> en indiquant votre nom
+          de domaine ou votre numéro SIREN. Le site et l'entreprise sont ajoutés
+          à la liste d'opposition : plus aucune visite et plus aucun e-mail, et
+          les données déjà collectées sont supprimées ;
+        </li>
+        <li>
+          bloquer le robot dans votre <code>robots.txt</code> :
+          <pre><code>User-agent: {robot.token}
+Disallow: /</code></pre>
+        </li>
+      </ul>
+      <p>
+        La même adresse sert pour toute demande d'accès ou de rectification. Vous pouvez aussi saisir la
+        <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.
+      </p>
+    </div>
+  </article>
+</Layout>

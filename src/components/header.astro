@@ -2,9 +2,10 @@
 import menus from "../collections/menu.json";
 import { services, serviceUrl } from "../collections/services";
 import BookingButton from "./landing/booking-button.astro";
+import { cleanPath } from "../lib/clean-path";
 import Logo from "./logo.astro";
 
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const pathname = cleanPath(Astro.url.pathname);
 const isCurrent = (url: string) => pathname === (url.replace(/\/$/, "") || "/");
 ---
 

@@ -15,6 +15,14 @@ export const site = {
 	launchSlots: 3,
 };
 
+// Preuve Bonjour Fun, validée par les associés pour un affichage public.
+// Une seule source pour l'accueil et le bloc « Pourquoi moi » des services :
+// les chiffres doivent rester identiques partout.
+export const proof = {
+	sentence:
+		"À deux, un développeur et un commercial, nous avons lancé 10 marketplaces : 3 M€ de ventes en ligne, plus de 200 prestataires encaissés via Stripe Connect.",
+};
+
 // Promo fin d'année SEO/GEO. Passer `active` à false après le 31/12/2026
 // pour retirer les liens nav/footer/encarts (la page peut rester en tarif plein).
 export const seoGeoPromo = {
@@ -39,7 +47,7 @@ export const seoGeoPromo = {
 //   decouverte        aussi utilisé par « Contrôle technique de votre site »
 //   diagnostic-pme    Automatisation IA · diagnostic, 30 min (à créer
 //                     dans Cal.com ; slug historique conservé)
-//   projet-sur-mesure Développement sur mesure augmenté par l'IA · 30 min
+//   projet-sur-mesure Développement sur mesure · 30 min
 //   souverainete      Open source et hébergement souverain · 30 min
 export const booking = {
 	base: "https://cal.com/codelsior",

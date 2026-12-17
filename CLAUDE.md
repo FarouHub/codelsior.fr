@@ -26,7 +26,7 @@ Package manager is **pnpm** (9.12.2). Node version: 20 (see `.node-version`).
 - `src/content/post/` — Markdown blog posts using Astro Content Collections. Schema defined in `src/content/config.js` (title, description, dateFormatted).
 - `src/collections/` — Static JSON data files (`menu.json`, `projects.json`, `experiences.json`) consumed by components.
 - `src/collections/services.ts` — The four offer pillars (copy, offers, FAQ), in display order; drives `/services/[slug]` landings, the home pillar grid (`services-grid.astro`), menu, footer and sitemap. The copy deliberately avoids company-size targeting (TPE/PME). `aliases` lists a service's former slugs after a merge: it feeds both the redirects (`serviceRedirects` → `astro.config.mjs`, mirrored as 301s in `nginx.prod.conf`) and `matchesService()`, so projects (`services` field in `projects.json`) and posts (`services` frontmatter) tagged with an old slug stay attached without being edited.
-- `src/config.ts` — Contact email, availability, savings claim, Cal.com booking URLs and Umami settings.
+- `src/config.ts` — Contact email, availability, savings claim, the Bonjour Fun proof sentence (`proof`, reused on the home hero and every service's « Pourquoi moi »; keep the figures identical everywhere), Cal.com booking URLs and Umami settings.
 - `src/components/landing/` — Reusable landing sections (services grid, booking button, offer card, FAQ, CTA banner, testimonials hidden while `testimonials.ts` is empty).
 - `src/assets/css/main.css` — Tailwind base + custom CSS animations (dark mode, sticky header).
 - `src/assets/js/main.js` — Client-side JS for dark mode toggle, sticky header, and mobile menu.

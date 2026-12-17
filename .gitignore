@@ -27,3 +27,5 @@ pnpm-debug.log*
 transcript.md
 clean.md
 anonymize_report.json
+
+/.claude/worktrees/

@@ -1,0 +1,64 @@
+name: Deploy
+
+# Chaque push (ou merge de PR) sur main envoie le code sur le VPS et le redéploie.
+# Même schéma que FarouHub/gaia-voyance : build dans Actions, pas sur le VPS.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois, sans annuler celui en cours.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SSH_PORT: ${{ secrets.VPS_PORT || 22 }}
+      TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+      APP_DIR: ${{ secrets.VPS_APP_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Le build Astro reste ici. Le VPS ne fait que charger l'image.
+      - name: Construire l'image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: codelsior-fr:latest
+          # Le chargeur docker refuse une image avec attestation de provenance.
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Configurer SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$SSH_PORT" "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Envoyer l'image sur le VPS
+        run: |
+          docker save codelsior-fr:latest | gzip \
+            | ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$TARGET" 'gunzip | docker load'
+
+      # .env reste uniquement sur le VPS : exclu de l'envoi et de la suppression.
+      - name: Envoyer les fichiers sur le VPS
+        run: |
+          rsync -az --delete \
+            --exclude '.git/' --exclude '.github/' --exclude '.claude/' \
+            --exclude 'node_modules/' --exclude 'dist/' --exclude '.astro/' \
+            --exclude '.env' --exclude '.env.production' \
+            -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT" \
+            ./ "$TARGET:$APP_DIR/"
+
+      - name: Relancer
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$TARGET" "cd '$APP_DIR' && ./deploy.sh"

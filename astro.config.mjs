@@ -9,6 +9,9 @@ export default defineConfig({
 	// URLs sans slash final : le build génère /blog.html au lieu de
 	// /blog/index.html, servi tel quel par nginx sur /blog.
 	trailingSlash: "never",
+	// Astro 7 supprime par défaut les espaces entre éléments inline séparés par
+	// un retour à la ligne. `true` garde le rendu des versions précédentes.
+	compressHTML: true,
 	build: {
 		format: "file",
 	},

@@ -9,16 +9,18 @@ Personal portfolio/blog site (codelsior.fr) built with Astro, based on the Aria 
 ## Commands
 
 - **Dev server:** `pnpm dev` (port 4321)
-- **Build:** `pnpm build` (runs `astro check` then `astro build`). Currently fails on `ERR_PNPM_IGNORED_BUILDS` before reaching Astro — use `npx astro check && npx astro build` instead.
+- **Build:** `pnpm build` (runs `astro check` then `astro build`).
 - **Preview production build:** `pnpm preview`
 - **Lint/format:** `npx biome check --write --unsafe <files>` (`--apply-unsafe` no longer exists in Biome 2.x). **Never point Biome's unsafe fixes at `.astro` files:** it does not see template usage and deletes every import from the frontmatter.
 - **Type check only:** `pnpm astro check`
 
-Package manager is **pnpm** (9.12.2). Node version: 20 (see `.node-version`).
+Package manager is **pnpm** only (version pinned by `packageManager` in `package.json`, also used by Docker; do not add a `package-lock.json`). Node version: 24 (see `.node-version`; Astro 7 needs ≥ 22.23.4).
+
+For CVE checks, run `pnpm audit` without `--prod`: every dependency is in `devDependencies`, so `--prod` always reports nothing. Security overrides for transitive packages are in `pnpm-workspace.yaml`.
 
 ## Architecture
 
-**Framework:** Astro 4.x with Tailwind CSS and TypeScript.
+**Framework:** Astro 7.x with Tailwind CSS and TypeScript.
 
 - `src/pages/` — File-based routing. Dynamic routes use `[slug].astro` pattern.
 - `src/layouts/` — Three layouts: `main.astro` (base), `post.astro` (blog posts), `project.astro` (project pages).

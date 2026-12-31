@@ -1,9 +1,13 @@
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+RUN corepack enable
+# pnpm-workspace.yaml porte les overrides de sécurité et les scripts autorisés.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN npm run build
+RUN pnpm build
 
-FROM nginx:alpine
+FROM nginx:alpine AS web
+# Correctifs de sécurité Alpine publiés depuis la sortie de l'image nginx.
+RUN apk upgrade --no-cache
 COPY --from=build /app/dist /usr/share/nginx/html

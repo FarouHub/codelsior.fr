@@ -34,6 +34,9 @@ jobs:
           tags: codelsior-fr:latest
           # Le chargeur docker refuse une image avec attestation de provenance.
           provenance: false
+          # L'étape finale est toujours refaite : sinon le cache garderait un
+          # ancien `apk upgrade`, sans les derniers correctifs de sécurité.
+          no-cache-filters: web
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

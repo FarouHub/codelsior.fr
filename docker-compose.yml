@@ -1,10 +1,18 @@
 services:
     astro:
-        image: node:20-alpine
+        image: node:24-alpine
         container_name: astro_codelsior
         working_dir: /app
+        environment:
+            - COREPACK_ENABLE_DOWNLOAD_PROMPT=0
         volumes:
             - .:/app
+            # Séparé du node_modules de l'hôte : binaires musl, pas glibc.
+            - node_modules:/app/node_modules
         ports:
-            - "4321:4321"
-        command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+            # Localhost seulement : le serveur de dev ne doit pas être exposé.
+            - "127.0.0.1:4321:4321"
+        command: sh -c "corepack enable && pnpm install --frozen-lockfile --store-dir /app/node_modules/.pnpm-store && pnpm dev --host 0.0.0.0"
+
+volumes:
+    node_modules:

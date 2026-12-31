@@ -1,0 +1,37 @@
+---
+import { cii } from "../../config";
+import CheckList from "./check-list.astro";
+import CiiSeal from "./cii-seal.astro";
+---
+
+<section id="cii" class="site-wrap scroll-mt-24">
+  <div class="grid items-center gap-10 rounded-panel bg-accent-soft p-6 sm:p-10 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16 lg:p-14">
+    <CiiSeal class="mx-auto w-full max-w-56 lg:max-w-64" />
+    <div>
+      <p class="mb-3 text-sm font-semibold text-accent">Prestataire agréé CII · {cii.period}</p>
+      <h2 class="heading-gradient font-display text-3xl leading-[1.15] font-bold tracking-[-0.03em] sm:text-4xl">
+        Récupérez jusqu'à {cii.rate} de votre projet innovant.
+      </h2>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+        Je suis agréé au titre du Crédit d'Impôt Innovation. Si vous êtes une PME et que je conçois avec vous le prototype d'un produit nouveau, mes factures peuvent entrer dans le calcul de votre crédit d'impôt.
+      </p>
+      <p class="mt-4 text-lg font-semibold tracking-[-0.019em] text-ink">
+        {cii.example}
+      </p>
+      <CheckList
+        class="mt-5"
+        items={[
+          "Pour les PME : moins de 250 salariés, et moins de 50 M€ de chiffre d'affaires ou de 43 M€ de bilan",
+          "Pour concevoir le prototype ou l'installation pilote d'un produit nouveau sur son marché",
+          `Dans la limite de ${cii.cap} de dépenses par an, engagées jusqu'au ${cii.deadline}`,
+        ]}
+      />
+      <p class="mt-6 max-w-2xl text-xs leading-relaxed text-ink-soft">
+        Taux de France métropolitaine. L'agrément ne garantit pas l'éligibilité de votre projet : elle dépend de votre entreprise et du produit, et se valide avec votre expert-comptable.{" "}
+        <a href={cii.officialUrl} target="_blank" rel="noopener" class="font-semibold text-accent underline">
+          Conditions officielles du CII
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

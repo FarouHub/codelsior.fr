@@ -23,6 +23,18 @@ export const proof = {
 		"À deux, un développeur et un commercial, nous avons lancé 10 marketplaces : 3 M€ de ventes en ligne, plus de 200 prestataires encaissés via Stripe Connect.",
 };
 
+// Agrément Crédit d'Impôt Innovation (CII). Taux, plafond et échéance :
+// CGI art. 244 quater B, II-k, à revérifier à chaque loi de finances.
+export const cii = {
+	period: "2026-2030",
+	rate: "20 %",
+	cap: "400 000 €",
+	deadline: "31 décembre 2027",
+	example:
+		"Exemple : 20 000 € HT de dépenses éligibles, c'est 4 000 € de crédit d'impôt.",
+	officialUrl: "https://entreprendre.service-public.gouv.fr/vosdroits/F35494",
+};
+
 // Promo fin d'année SEO/GEO. Passer `active` à false après le 31/12/2026
 // pour retirer les liens nav/footer/encarts (la page peut rester en tarif plein).
 export const seoGeoPromo = {

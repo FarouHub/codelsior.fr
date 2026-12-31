@@ -6,7 +6,7 @@
 // ils servent à la fois aux redirections (astro.config.mjs et nginx) et au
 // rattachement des projets et des articles déjà taggés avec l'ancien slug.
 
-import { seoGeoPromo } from "../config";
+import { cii, seoGeoPromo } from "../config";
 
 export interface Item {
 	title: string;
@@ -64,6 +64,8 @@ export interface Service {
 	availability?: string[];
 	comparison?: { rows: ComparisonRow[]; method: string };
 	showMaintenance?: boolean;
+	// Affiche le bloc « agréé CII » (conception de prototypes de produits nouveaux).
+	showCii?: boolean;
 	why: string[];
 	// Zone desservie annoncée dans le JSON-LD de la landing (défaut : FR).
 	areaServed?: string;
@@ -662,6 +664,7 @@ export const services: Service[] = [
 			method:
 				"Comparaison pour un back-office ou un portail client en version MVP. Fourchettes agence : tarifs publics 2026 d'agences françaises en région. L'écart vient de deux leviers : pas de structure à financer, et l'IA qui prend en charge les parties répétitives du développement.",
 		},
+		showCii: true,
 		showMaintenance: true,
 		why: [
 			"Je développe Bonjour Fun avec l'IA : une seule plateforme SaaS multi-tenant derrière les 10 marketplaces.",
@@ -677,6 +680,10 @@ export const services: Service[] = [
 			{
 				q: "Comment pouvez-vous être autant moins cher qu'une agence ?",
 				a: "Pas de structure à financer (commercial, chef de projet, locaux), et l'IA qui prend en charge les parties répétitives du développement. Vous payez l'expertise, pas les heures de saisie.",
+			},
+			{
+				q: "Mon projet peut-il bénéficier du Crédit d'Impôt Innovation ?",
+				a: `Oui, si vous êtes une PME et que le projet consiste à concevoir le prototype d'un produit nouveau sur son marché. Je suis agréé CII (${cii.period}) : mes factures peuvent alors entrer dans le calcul de votre crédit d'impôt, au taux de ${cii.rate} en métropole. Un outil interne classique ou l'amélioration d'un produit existant n'y ouvre en général pas droit. On en parle dès l'appel découverte, et votre expert-comptable valide.`,
 			},
 			{
 				q: "Vous pouvez rejoindre notre équipe plutôt que livrer un projet ?",

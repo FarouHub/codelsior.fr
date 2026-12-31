@@ -1,0 +1,40 @@
+---
+import { cii } from "../../config";
+
+// Sceau maison : il n'imite volontairement aucun logo de l'État (Marianne,
+// bloc-marque ministériel), dont l'usage est réservé.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 240 240"
+  role="img"
+  aria-label={`Agréé Crédit d'Impôt Innovation, agrément ${cii.period}`}
+  class={className}
+>
+  <defs>
+    <path id="cii-arc-top" d="M 32 120 A 88 88 0 0 1 208 120"></path>
+    <path id="cii-arc-bottom" d="M 21 120 A 99 99 0 0 0 219 120"></path>
+  </defs>
+  <circle cx="120" cy="120" r="118" fill="var(--color-accent)"></circle>
+  <circle cx="120" cy="120" r="111" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"></circle>
+  <circle cx="120" cy="120" r="74" fill="#fff"></circle>
+  <g fill="#fff" font-weight="700" text-anchor="middle">
+    <text font-size="16.5" letter-spacing="1.2">
+      <textPath href="#cii-arc-top" startOffset="50%">CRÉDIT D'IMPÔT INNOVATION</textPath>
+    </text>
+    <text font-size="15" letter-spacing="1.5">
+      <textPath href="#cii-arc-bottom" startOffset="50%">AGRÉMENT {cii.period}</textPath>
+    </text>
+  </g>
+  <text x="120" y="126" text-anchor="middle" font-size="58" font-weight="800" letter-spacing="-1" fill="var(--color-ink)">CII</text>
+  <g>
+    <rect x="76" y="140" width="88" height="26" rx="13" fill="var(--color-accent-soft)"></rect>
+    <path d="m87 153 4 4 7-8" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <text x="129" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--color-accent)">AGRÉÉ</text>
+  </g>
+</svg>

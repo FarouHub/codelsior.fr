@@ -4,6 +4,8 @@ import { services, serviceUrl } from "../collections/services";
 import Projects from "../components/home/projects.astro";
 import Writings from "../components/home/writings.astro";
 import BookingButton from "../components/landing/booking-button.astro";
+import CiiBadge from "../components/landing/cii-badge.astro";
+import CiiSection from "../components/landing/cii-section.astro";
 import CtaBanner from "../components/landing/cta-banner.astro";
 import ItemGrid from "../components/landing/item-grid.astro";
 import SectionTitle from "../components/landing/section-title.astro";
@@ -55,6 +57,10 @@ const jsonLd = [
 			addressRegion: "Alsace",
 			addressCountry: "FR",
 		},
+		hasCredential: {
+			"@type": "EducationalOccupationalCredential",
+			name: "Agrément Crédit d'Impôt Innovation (CII)",
+		},
 		areaServed: [
 			{ "@type": "City", name: "Mulhouse" },
 			{ "@type": "AdministrativeArea", name: "Haut-Rhin" },
@@ -100,6 +106,7 @@ const jsonLd = [
           <a href="#services" class="btn btn-accent">Voir les quatre offres</a>
           <BookingButton text="Réserver un appel de 30 min" variant="secondary" />
         </div>
+        <CiiBadge href="#cii" class="mt-6" />
       </div>
       <img
         src="/assets/images/nicolas-codelsior.jpg"
@@ -136,6 +143,10 @@ const jsonLd = [
     />
     <ServicesGrid />
   </section>
+
+  <div class="pb-20 md:pb-28">
+    <CiiSection />
+  </div>
 
   <section class="bg-accent text-accent-ink" aria-label="En quelques chiffres">
     <ul class="site-wrap grid list-none grid-cols-2 gap-10 py-16 md:grid-cols-4 md:py-24">

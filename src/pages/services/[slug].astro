@@ -9,6 +9,7 @@ import {
 } from "../../collections/services";
 import BookingButton from "../../components/landing/booking-button.astro";
 import CheckList from "../../components/landing/check-list.astro";
+import CiiSection from "../../components/landing/cii-section.astro";
 import CtaBanner from "../../components/landing/cta-banner.astro";
 import Faq from "../../components/landing/faq.astro";
 import ItemGrid from "../../components/landing/item-grid.astro";
@@ -276,6 +277,8 @@ const jsonLd = [
         </section>
       )
     }
+
+    {service.showCii && <CiiSection />}
 
     {
       service.availability && (

@@ -1,5 +1,8 @@
 services:
   web:
+    # Image construite par GitHub Actions, puis chargée sur le VPS. Pas de build ici.
+    image: codelsior-fr:latest
+    pull_policy: never
     build: .
     container_name: codelsior-fr
     restart: unless-stopped
